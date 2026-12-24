@@ -1,0 +1,155 @@
+{
+ "src": "/explainers/diffusion/voice.mp3?v=2eee880386",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "Type a sentence, and seconds later you get a picture that never existed. How?",
+   "dur": 4.606
+  },
+  {
+   "text": "Most image generators use one surprising trick: they learn to remove noise. About four minutes.",
+   "dur": 5.875
+  },
+  {
+   "text": "The networks we have seen so far recognise things: a photo goes in, a label comes out.",
+   "dur": 5.287
+  },
+  {
+   "text": "A generative model goes the other way: a short description goes in, and a million pixel values come out.",
+   "dur": 6.221
+  },
+  {
+   "text": "That is much harder. There is no single right answer, and every pixel has to fit with all the others.",
+   "dur": 5.786
+  },
+  {
+   "text": "Training starts by destroying images. Take a photo and add a little random noise.",
+   "dur": 5.109
+  },
+  {
+   "text": "Then a bit more, and more, over many small steps.",
+   "dur": 2.685
+  },
+  {
+   "text": "Until nothing is left but static.",
+   "dur": 1.854
+  },
+  {
+   "text": "This part needs no learning at all. From any collection of photos, you can make millions of noisy examples, at every noise level.",
+   "dur": 7.898
+  },
+  {
+   "text": "Now the learning. Show a network a noisy image, and tell it how noisy it is.",
+   "dur": 4.625
+  },
+  {
+   "text": "Its job: look at the mess,",
+   "dur": 1.608
+  },
+  {
+   "text": "and guess exactly which noise was added.",
+   "dur": 2.306
+  },
+  {
+   "text": "Compare the guess with the real noise. The difference is the loss, and backpropagation improves the network.",
+   "dur": 6.054
+  },
+  {
+   "text": "We always know the right answer, because we added the noise ourselves. Repeat that hundreds of millions of times.",
+   "dur": 6.487
+  },
+  {
+   "text": "To create an image, start from pure random noise.",
+   "dur": 2.987
+  },
+  {
+   "text": "Ask the network what noise it sees, and remove a little of it.",
+   "dur": 3.346
+  },
+  {
+   "text": "Repeat, step by step. Shapes appear, then details.",
+   "dur": 2.906
+  },
+  {
+   "text": "After twenty to fifty steps, you have a brand new image that was never in the training data.",
+   "dur": 5.093
+  },
+  {
+   "text": "Start from different noise and you get a different picture. That is why every run gives something new.",
+   "dur": 5.427
+  },
+  {
+   "text": "So far that makes random images. To get the one you asked for, the prompt is turned into vectors by a text encoder.",
+   "dur": 6.952
+  },
+  {
+   "text": "Every denoising step reads those vectors through attention, so the noise is removed in the direction of a cat in a spacesuit, in watercolour.",
+   "dur": 8.424
+  },
+  {
+   "text": "A trick called guidance makes it follow the prompt more closely. At each step, the model also guesses with no prompt, and pushes further away from that guess.",
+   "dur": 9.344
+  },
+  {
+   "text": "Removing noise from millions of pixels, fifty times over, is slow.",
+   "dur": 4.275
+  },
+  {
+   "text": "So most models first compress images into a much smaller grid, called a latent.",
+   "dur": 4.477
+  },
+  {
+   "text": "All the denoising happens there, on about forty eight times fewer numbers. This is latent diffusion, the idea behind Stable Diffusion.",
+   "dur": 8.603
+  },
+  {
+   "text": "At the end, a decoder turns the finished latent back into full pixels.",
+   "dur": 3.931
+  },
+  {
+   "text": "Diffusion was not first. GANs pit a forger network against a detective network. They make sharp images, but they are hard to train.",
+   "dur": 8.19
+  },
+  {
+   "text": "VAEs learn to compress and rebuild. Their encoder is what makes latents.",
+   "dur": 4.591
+  },
+  {
+   "text": "Diffusion now leads for images, and is also used for video, audio and even protein shapes.",
+   "dur": 5.885
+  },
+  {
+   "text": "And some models generate images like text, one token at a time, the way a language model writes.",
+   "dur": 6.207
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "Creating an image is harder than recognising one.",
+   "dur": 3.045
+  },
+  {
+   "text": "Training adds noise to real images and teaches a network to predict it.",
+   "dur": 4.163
+  },
+  {
+   "text": "Generating starts from pure noise and removes it, step by step.",
+   "dur": 3.696
+  },
+  {
+   "text": "The prompt, as vectors, plus guidance, steers every step.",
+   "dur": 3.311
+  },
+  {
+   "text": "And latent diffusion does it all on a compressed image, to save compute.",
+   "dur": 4.167
+  },
+  {
+   "text": "Next: how text becomes numbers a network can read.",
+   "dur": 3.005
+  }
+ ]
+}

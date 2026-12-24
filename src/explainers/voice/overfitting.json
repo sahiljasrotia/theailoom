@@ -1,0 +1,135 @@
+{
+ "src": "/explainers/overfitting/voice.mp3?v=3fe213af58",
+ "voice": "af_heart",
+ "produced": "2026-12-21",
+ "lines": [
+  {
+   "text": "A model can score a hundred percent in training, then fail on real data. Why?",
+   "dur": 4.919
+  },
+  {
+   "text": "Because it memorised instead of learning. Here is how to spot it and fix it, in about four minutes.",
+   "dur": 5.444
+  },
+  {
+   "text": "Picture two students. Student A memorises last year’s answers. A perfect score on the practice test, then forty five percent on the real exam.",
+   "dur": 8.921
+  },
+  {
+   "text": "Student B learns how to solve the problems. A bit lower in practice, but almost the same on the real exam.",
+   "dur": 6.586
+  },
+  {
+   "text": "In machine learning, we want student B. What counts is how well a model does on new data, called generalisation.",
+   "dur": 6.681
+  },
+  {
+   "text": "Fit a model to some noisy points. Too simple, like a straight line through a curve, and it misses the pattern. That is underfitting.",
+   "dur": 7.56
+  },
+  {
+   "text": "Just right: a smooth curve that follows the trend and ignores the noise.",
+   "dur": 4.165
+  },
+  {
+   "text": "Too flexible, and it wiggles through every single point, noise included. That is overfitting.",
+   "dur": 5.343
+  },
+  {
+   "text": "The giveaway: an overfit model has almost zero error on its training data, but a high error on new data.",
+   "dur": 6.418
+  },
+  {
+   "text": "So never judge a model on the data it trained on. Split your data first. Most of it is for training.",
+   "dur": 5.962
+  },
+  {
+   "text": "Some is held back for validation, to check progress and choose settings as you go.",
+   "dur": 4.79
+  },
+  {
+   "text": "And some is locked away as a test set, used once at the end for an honest score.",
+   "dur": 4.524
+  },
+  {
+   "text": "If you keep tweaking until the test score looks good, the test set quietly becomes training data, and the score is no longer honest.",
+   "dur": 7.593
+  },
+  {
+   "text": "While training, track the loss on both sets. At first, both fall together: the model is learning real patterns.",
+   "dur": 6.682
+  },
+  {
+   "text": "Around epoch ten, validation loss is at its lowest.",
+   "dur": 3.287
+  },
+  {
+   "text": "After that, training loss keeps falling, but validation loss rises. The gap is the model memorising.",
+   "dur": 6.468
+  },
+  {
+   "text": "The simplest fix is early stopping: keep the weights from the best validation epoch, and stop there.",
+   "dur": 5.665
+  },
+  {
+   "text": "Other fixes. The best one is more data: it is much harder to memorise millions of examples than a hundred.",
+   "dur": 6.493
+  },
+  {
+   "text": "If you cannot get more, make more. Flip, crop and recolour images, so every pass looks a little different.",
+   "dur": 6.176
+  },
+  {
+   "text": "Weight decay, also called L2, adds a penalty for large weights. That pushes the model towards smoother, simpler answers.",
+   "dur": 7.807
+  },
+  {
+   "text": "Dropout switches off random neurons during training, so the network cannot rely on any single one.",
+   "dur": 5.711
+  },
+  {
+   "text": "And sometimes the answer is simply a smaller model. Try one fix at a time, and check validation loss after each.",
+   "dur": 7.042
+  },
+  {
+   "text": "A twist: very large neural networks, trained on enormous datasets, often generalise better than smaller ones, even with billions of weights.",
+   "dur": 9.092
+  },
+  {
+   "text": "But overfitting still bites. Fine-tune a language model too long on a small set, and it starts repeating those examples word for word.",
+   "dur": 8.193
+  },
+  {
+   "text": "You can watch a model overfit, and fix it, in the playground.",
+   "dur": 3.295
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "The goal is to do well on new data, not just the training data.",
+   "dur": 3.612
+  },
+  {
+   "text": "Too simple underfits. Too flexible overfits, by memorising noise.",
+   "dur": 4.578
+  },
+  {
+   "text": "Split your data into training, validation and test, and look at the test set only once.",
+   "dur": 5.158
+  },
+  {
+   "text": "When validation loss starts rising, stop.",
+   "dur": 2.528
+  },
+  {
+   "text": "And use more data, augmentation, weight decay or dropout to keep the model honest.",
+   "dur": 5.089
+  },
+  {
+   "text": "Next: how AI sees images.",
+   "dur": 1.869
+  }
+ ]
+}

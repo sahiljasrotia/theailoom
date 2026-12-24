@@ -1,0 +1,155 @@
+{
+ "src": "/explainers/math/voice.mp3?v=76cdde78ab",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "You do not need to be a mathematician to understand machine learning.",
+   "dur": 3.726
+  },
+  {
+   "text": "You need about five ideas, and here they are, in about four minutes.",
+   "dur": 3.599
+  },
+  {
+   "text": "To a model, everything is a list of numbers. A house might be its size, its number of bedrooms, and its age.",
+   "dur": 6.506
+  },
+  {
+   "text": "A word becomes a list of hundreds of numbers that capture its meaning.",
+   "dur": 3.816
+  },
+  {
+   "text": "A photo is the brightness of every pixel.",
+   "dur": 2.4
+  },
+  {
+   "text": "A list of numbers like this is called a vector. You can picture it as a point, or an arrow, in space.",
+   "dur": 5.762
+  },
+  {
+   "text": "Whatever the data is, the model only ever sees vectors.",
+   "dur": 3.351
+  },
+  {
+   "text": "The most important operation in machine learning is the dot product.",
+   "dur": 3.767
+  },
+  {
+   "text": "Multiply the matching numbers, and add them up. One times four, plus two times five, plus three times six: thirty-two.",
+   "dur": 7.397
+  },
+  {
+   "text": "A neuron is exactly this: its weights dotted with its inputs, a weighted sum.",
+   "dur": 4.799
+  },
+  {
+   "text": "It also measures similarity. Two arrows pointing the same way give a big number; arrows at right angles give zero.",
+   "dur": 6.944
+  },
+  {
+   "text": "That is how search finds similar meanings, and how attention in a transformer decides which words matter to each other.",
+   "dur": 6.659
+  },
+  {
+   "text": "A matrix is a grid of numbers. Multiplying a matrix by a vector does one dot product per row.",
+   "dur": 6.271
+  },
+  {
+   "text": "Here, three numbers go in and two come out: seven and five. So a matrix transforms one vector into another.",
+   "dur": 6.643
+  },
+  {
+   "text": "A layer of a neural network is exactly this: multiply by a weight matrix, add a bias, then apply an activation.",
+   "dur": 7.481
+  },
+  {
+   "text": "The one rule to remember is shapes. The inner sizes must match: a batch of thirty-two images of seven hundred and eighty-four pixels, times a seven hundred and eighty-four by one hundred and twenty-eight matrix, gives thirty-two lists of one hundred and twenty-eight features.",
+   "dur": 16.335
+  },
+  {
+   "text": "Calculus gives us the derivative: the slope of a function at a point. For x squared, the slope is two x.",
+   "dur": 6.395
+  },
+  {
+   "text": "At x equals three, the slope is six: the curve is steep there.",
+   "dur": 3.457
+  },
+  {
+   "text": "At x equals zero, the slope is zero: flat ground, the bottom of the curve.",
+   "dur": 4.672
+  },
+  {
+   "text": "Imagine standing blindfolded on a hill. You cannot see the valley, but you can feel the slope under your feet, so you know which way is down.",
+   "dur": 7.986
+  },
+  {
+   "text": "That is all a derivative is: how much the output changes when you nudge the input a little.",
+   "dur": 5.069
+  },
+  {
+   "text": "A real model has millions of weights. The gradient is simply one slope for each of them, stacked into one long vector.",
+   "dur": 7.118
+  },
+  {
+   "text": "It points in the direction where the loss, the error, goes up fastest.",
+   "dur": 3.714
+  },
+  {
+   "text": "So we step the other way. New weights equal the old weights, minus a small learning rate, times the gradient. That is gradient descent.",
+   "dur": 7.952
+  },
+  {
+   "text": "This one line trains everything, from a simple straight line fit to GPT.",
+   "dur": 4.636
+  },
+  {
+   "text": "The last idea is the chain rule. When one thing depends on another, which depends on another, you multiply the slopes along the chain.",
+   "dur": 7.849
+  },
+  {
+   "text": "Here, the slope of y is two u, times three.",
+   "dur": 2.565
+  },
+  {
+   "text": "A neural network is one long chain: the input flows through layer after layer, and ends in the loss.",
+   "dur": 6.146
+  },
+  {
+   "text": "So to find how the loss depends on every weight, we multiply the local slopes backwards from the loss. That is backpropagation, and it is just the chain rule.",
+   "dur": 9.452
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "Data becomes vectors: lists of numbers.",
+   "dur": 2.458
+  },
+  {
+   "text": "The dot product multiplies and adds, giving weighted sums and similarity.",
+   "dur": 4.487
+  },
+  {
+   "text": "A matrix times a vector is a layer, and the inner shapes must match.",
+   "dur": 3.861
+  },
+  {
+   "text": "A derivative is a slope: how the output changes when you nudge the input.",
+   "dur": 4.168
+  },
+  {
+   "text": "The gradient holds every slope at once, and we step the other way.",
+   "dur": 3.652
+  },
+  {
+   "text": "And the chain rule multiplies slopes backwards, which is backpropagation.",
+   "dur": 4.077
+  },
+  {
+   "text": "Next: the probability behind machine learning.",
+   "dur": 2.686
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "src": "/explainers/unsupervised/voice.mp3?v=c7901ebcdb",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "Most data in the world has no labels. Nobody has marked what anything is.",
+   "dur": 4.395
+  },
+  {
+   "text": "Unsupervised learning finds structure anyway. Here is how, in about four minutes.",
+   "dur": 4.823
+  },
+  {
+   "text": "So far, our models learned from examples with answers: this email is spam, this house sold for that price. That is supervised learning.",
+   "dur": 8.365
+  },
+  {
+   "text": "Unsupervised learning gets only the data, with no answers at all. Its job is to find structure: groups, patterns and oddities.",
+   "dur": 8.423
+  },
+  {
+   "text": "That matters, because labels are slow and expensive to make, while raw data is everywhere.",
+   "dur": 5.185
+  },
+  {
+   "text": "Say a shop has thousands of customers. For each one it knows how much they spend and how often they visit. Each dot is one customer.",
+   "dur": 8.389
+  },
+  {
+   "text": "Clustering finds the natural groups.",
+   "dur": 1.956
+  },
+  {
+   "text": "Maybe bargain hunters, big weekend spenders, and loyal regulars.",
+   "dur": 3.865
+  },
+  {
+   "text": "Nobody told the model these groups exist. It found them in the data, and a person gives them names.",
+   "dur": 5.759
+  },
+  {
+   "text": "The classic clustering method is k-means, and it is surprisingly simple.",
+   "dur": 4.1
+  },
+  {
+   "text": "First, choose how many groups you want, called k, and drop k centres at random.",
+   "dur": 4.675
+  },
+  {
+   "text": "Next, give every point to its nearest centre.",
+   "dur": 2.425
+  },
+  {
+   "text": "Then move each centre to the middle of the points it got.",
+   "dur": 2.799
+  },
+  {
+   "text": "Repeat those two steps.",
+   "dur": 1.343
+  },
+  {
+   "text": "Each round the groups get tidier, until the centres stop moving.",
+   "dur": 3.293
+  },
+  {
+   "text": "The catch: you pick k yourself. Try a few values and see which grouping makes sense. A chart called the elbow plot helps.",
+   "dur": 7.137
+  },
+  {
+   "text": "The other big job is shrinking data. Imagine each row has a hundred columns. You cannot plot that, and models train slowly on it.",
+   "dur": 8.243
+  },
+  {
+   "text": "Principal component analysis, or PCA, squeezes it down to a few columns while keeping most of the information.",
+   "dur": 6.969
+  },
+  {
+   "text": "It finds the directions in which the data varies most, and keeps only those.",
+   "dur": 4.256
+  },
+  {
+   "text": "For example, height and arm span rise together, so one combined size direction tells you almost as much as both.",
+   "dur": 7.226
+  },
+  {
+   "text": "That lets you plot data in two dimensions, speed up training, or compress it.",
+   "dur": 4.244
+  },
+  {
+   "text": "Unsupervised learning also spots things that do not belong. Here is a card’s recent history: coffee, groceries, bus fares, all in London.",
+   "dur": 8.949
+  },
+  {
+   "text": "Then a laptop for almost two thousand pounds, in another country, at three in the morning.",
+   "dur": 4.932
+  },
+  {
+   "text": "The model learned what normal looks like for this card, so it can flag whatever does not fit, without anyone labelling fraud first.",
+   "dur": 7.473
+  },
+  {
+   "text": "The same idea catches card fraud, machines about to fail, and network break-ins.",
+   "dur": 4.827
+  },
+  {
+   "text": "Here is the modern twist. Large language models also learn from raw, unlabelled text.",
+   "dur": 5.609
+  },
+  {
+   "text": "They hide the next word and predict it, so the text provides its own answers. This is called self-supervised learning, and it is how today’s models learn from so much data.",
+   "dur": 10.194
+  },
+  {
+   "text": "And clustering still matters: group document embeddings, and similar topics land together.",
+   "dur": 5.299
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "Unsupervised learning works with data that has no answers.",
+   "dur": 3.492
+  },
+  {
+   "text": "Clustering finds the natural groups in it.",
+   "dur": 2.179
+  },
+  {
+   "text": "k-means gives each point to its nearest centre, moves the centres, and repeats.",
+   "dur": 4.681
+  },
+  {
+   "text": "PCA shrinks data by keeping the directions with the most variation.",
+   "dur": 4.214
+  },
+  {
+   "text": "Anomaly detection learns what is normal and flags what does not fit.",
+   "dur": 4.171
+  },
+  {
+   "text": "And large language models learn self-supervised, straight from raw text.",
+   "dur": 4.26
+  },
+  {
+   "text": "Next: the workflow of a real machine learning project.",
+   "dur": 3.045
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "src": "/explainers/tensors/voice.mp3?v=034b9bf15e",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "Every modern model, from image classifiers to GPT, is built from one data structure: the tensor.",
+   "dur": 6.622
+  },
+  {
+   "text": "Here is how tensors work in PyTorch, and how to stop fighting shape errors, in about four minutes.",
+   "dur": 5.851
+  },
+  {
+   "text": "A tensor is a grid of numbers with any number of dimensions. A single number, a vector, a matrix, a stack of matrices, and so on.",
+   "dur": 8.349
+  },
+  {
+   "text": "A batch of photos is four-dimensional: thirty-two images, three colour channels, and the height and width in pixels.",
+   "dur": 6.864
+  },
+  {
+   "text": "A batch of text is three-dimensional: sentences, tokens, and the features of each token.",
+   "dur": 5.593
+  },
+  {
+   "text": "Every tensor also has a number type, like thirty-two bit floats, and a device: the CPU, or a GPU. Two tensors must be on the same device to work together.",
+   "dur": 10.799
+  },
+  {
+   "text": "Matrix multiplication only works when the inner sizes match.",
+   "dur": 3.731
+  },
+  {
+   "text": "Thirty-two rows of seven hundred and eighty-four, times seven hundred and eighty-four by one hundred and twenty-eight, gives thirty-two rows of one hundred and twenty-eight.",
+   "dur": 9.947
+  },
+  {
+   "text": "Get the order wrong, and PyTorch stops with an error saying the shapes cannot be multiplied.",
+   "dur": 5.057
+  },
+  {
+   "text": "A good habit: write the expected shape next to every line. Most deep learning bugs are shape bugs.",
+   "dur": 5.837
+  },
+  {
+   "text": "And printing the shape is the most useful debugging tool you have.",
+   "dur": 3.71
+  },
+  {
+   "text": "Broadcasting lets PyTorch combine tensors of different shapes. Add a bias of one hundred and twenty-eight numbers to a batch of thirty-two rows, and it is added to every row, with no loop.",
+   "dur": 11.322
+  },
+  {
+   "text": "The rule: line up the shapes from the right. Each pair of sizes must be equal, or one of them must be one, which gets stretched.",
+   "dur": 7.396
+  },
+  {
+   "text": "But it can bite. Subtract a column of thirty-two from a flat vector of thirty-two, and you silently get a thirty-two by thirty-two grid, with no error at all.",
+   "dur": 9.63
+  },
+  {
+   "text": "So broadcasting saves loops, but always check the shape of the result.",
+   "dur": 3.942
+  },
+  {
+   "text": "Reshape, or view, keeps the same numbers in the same order, but arranges them into a new shape.",
+   "dur": 5.824
+  },
+  {
+   "text": "Permute reorders the axes. Images often load as height, width, colour, but PyTorch wants colour first.",
+   "dur": 6.989
+  },
+  {
+   "text": "Unsqueeze adds an axis of size one, for example to turn a single example into a batch of one. Squeeze removes it.",
+   "dur": 7.292
+  },
+  {
+   "text": "Cat joins tensors along an existing axis; stack creates a new axis.",
+   "dur": 4.406
+  },
+  {
+   "text": "Through all of this, the total number of elements never changes.",
+   "dur": 3.375
+  },
+  {
+   "text": "Now the magic part: autograd. Mark a tensor as needing gradients.",
+   "dur": 4.194
+  },
+  {
+   "text": "Compute a loss with ordinary maths.",
+   "dur": 2.045
+  },
+  {
+   "text": "Call backward.",
+   "dur": 0.885
+  },
+  {
+   "text": "And the gradient appears: minus thirty-two, the same number you would get by hand.",
+   "dur": 4.595
+  },
+  {
+   "text": "PyTorch records every operation as you go, then runs the chain rule backwards for you. You never write a derivative.",
+   "dur": 7.041
+  },
+  {
+   "text": "Every PyTorch training loop has the same shape. Take a batch of inputs and labels.",
+   "dur": 4.942
+  },
+  {
+   "text": "Make predictions.",
+   "dur": 1.077
+  },
+  {
+   "text": "Measure the loss.",
+   "dur": 0.92
+  },
+  {
+   "text": "Clear the old gradients, because PyTorch adds them up otherwise. Forgetting this is a classic bug.",
+   "dur": 5.854
+  },
+  {
+   "text": "Run backward to get new gradients.",
+   "dur": 1.921
+  },
+  {
+   "text": "And let the optimiser take a step. Repeat, thousands of times.",
+   "dur": 3.845
+  },
+  {
+   "text": "A great first test: make the model memorise one small batch. If the loss will not drop to near zero, something is broken.",
+   "dur": 7.477
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "A tensor is a grid of numbers, with a shape, a number type and a device.",
+   "dur": 4.292
+  },
+  {
+   "text": "For matrix multiplication, the inner sizes must match.",
+   "dur": 3.349
+  },
+  {
+   "text": "Broadcasting lines shapes up from the right, so check the result’s shape.",
+   "dur": 3.724
+  },
+  {
+   "text": "Reshape, permute and squeeze keep the same numbers in a new layout.",
+   "dur": 3.75
+  },
+  {
+   "text": "Autograd records your operations and runs backpropagation for you.",
+   "dur": 4.054
+  },
+  {
+   "text": "And the loop is: predict, loss, clear gradients, backward, step.",
+   "dur": 3.758
+  },
+  {
+   "text": "Next: the tricks that make deep networks train well.",
+   "dur": 2.756
+  }
+ ]
+}

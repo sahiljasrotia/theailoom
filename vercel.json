@@ -1,0 +1,7 @@
+{
+  "trailingSlash": false,
+  "headers": [
+    { "source": "/llms.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] },
+    { "source": "/shell.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ]
+}

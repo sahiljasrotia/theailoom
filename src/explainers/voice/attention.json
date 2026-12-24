@@ -1,0 +1,155 @@
+{
+ "src": "/explainers/attention/voice.mp3?v=263f416952",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "The T in GPT stands for transformer. Its key idea is called attention. Here it is, in about six minutes.",
+   "dur": 7.357
+  },
+  {
+   "text": "Attention lets every word look at the other words, to work out what it means here.",
+   "dur": 4.086
+  },
+  {
+   "text": "Read this: the animal didn’t cross the street because it was tired.",
+   "dur": 3.455
+  },
+  {
+   "text": "What does it refer to? You knew instantly.",
+   "dur": 2.189
+  },
+  {
+   "text": "You looked back and linked it to animal. A model has to make that same link.",
+   "dur": 4.092
+  },
+  {
+   "text": "Change one word, because it was too wide, and now it means the street. The meaning of a word depends on the others.",
+   "dur": 6.553
+  },
+  {
+   "text": "Before transformers, language models were recurrent networks. They read one word at a time, passing a memory along.",
+   "dur": 6.828
+  },
+  {
+   "text": "That is slow: each step waits for the one before, so you cannot use thousands of GPU cores at once.",
+   "dur": 6.206
+  },
+  {
+   "text": "And it is forgetful. By the time the model reaches it, the start of the sentence has been squeezed into one small memory.",
+   "dur": 6.872
+  },
+  {
+   "text": "In 2017, the transformer dropped the chain. Every word can look at every other word directly, all at once.",
+   "dur": 7.419
+  },
+  {
+   "text": "Here is how it works. Each word makes three vectors. A **query**: what am I looking for?",
+   "dur": 5.1
+  },
+  {
+   "text": "A **key**: what do I offer?",
+   "dur": 1.387
+  },
+  {
+   "text": "And a **value**: what I pass on if someone picks me. All three are learned.",
+   "dur": 3.857
+  },
+  {
+   "text": "The query of it is compared with the key of every word, using a dot product. Good matches get high scores.",
+   "dur": 6.337
+  },
+  {
+   "text": "A softmax turns the scores into weights that add up to one. Animal gets most of the attention.",
+   "dur": 5.449
+  },
+  {
+   "text": "The new it is a weighted mix of the values. It now carries a lot of animal. That is self-attention.",
+   "dur": 5.832
+  },
+  {
+   "text": "One attention pattern is not enough, so a transformer runs several in parallel, called heads.",
+   "dur": 5.371
+  },
+  {
+   "text": "Each head learns to look for something different: what it refers to, which verb goes with a subject, what came just before.",
+   "dur": 6.912
+  },
+  {
+   "text": "Their results are combined into one richer vector for every word. Big models have dozens of heads in every layer.",
+   "dur": 6.647
+  },
+  {
+   "text": "Put it together. Tokens become vectors, with information about their position added.",
+   "dur": 4.869
+  },
+  {
+   "text": "A block has two parts. Attention lets tokens share information.",
+   "dur": 3.877
+  },
+  {
+   "text": "Then a small neural network processes each token on its own. Blocks are stacked, often dozens deep.",
+   "dur": 6.271
+  },
+  {
+   "text": "At the top, the last vector becomes a score for every token in the vocabulary: the prediction for the next one.",
+   "dur": 6.446
+  },
+  {
+   "text": "For language models, attention is masked. Each token can only see the tokens before it, otherwise predicting the next word would be cheating.",
+   "dur": 8.271
+  },
+  {
+   "text": "Residual connections and normalisation keep these deep stacks stable during training.",
+   "dur": 5.021
+  },
+  {
+   "text": "Why did transformers win? They are parallel: every token is processed at once, which suits GPUs perfectly.",
+   "dur": 6.956
+  },
+  {
+   "text": "Any word can reach any other word in one step, however far apart.",
+   "dur": 3.759
+  },
+  {
+   "text": "And they keep improving as you add data and compute.",
+   "dur": 2.812
+  },
+  {
+   "text": "The price: attention compares every token with every other one, so cost grows with the square of the context length.",
+   "dur": 6.799
+  },
+  {
+   "text": "Today, text, images, audio and even proteins are modelled with transformers. You can explore attention patterns in the playground.",
+   "dur": 8.156
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "A word’s meaning depends on the words around it.",
+   "dur": 2.499
+  },
+  {
+   "text": "Recurrent networks were slow and forgot early words.",
+   "dur": 2.931
+  },
+  {
+   "text": "Attention compares queries with keys and mixes the values.",
+   "dur": 3.504
+  },
+  {
+   "text": "Many heads and many blocks, masked so a language model can’t see ahead.",
+   "dur": 4.063
+  },
+  {
+   "text": "It is parallel and scales well, at a cost that grows with the square of the context.",
+   "dur": 4.762
+  },
+  {
+   "text": "Next: what happens before an LLM is trained.",
+   "dur": 2.847
+  }
+ ]
+}

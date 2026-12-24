@@ -1,0 +1,151 @@
+{
+ "src": "/explainers/matrix-calculus/voice.mp3?v=a491fd1627",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "One level below backpropagation and LoRA sits a little more linear algebra.",
+   "dur": 4.499
+  },
+  {
+   "text": "It explains how backprop stays cheap, and why big weight matrices can be squeezed. Here it is, in about four minutes.",
+   "dur": 6.967
+  },
+  {
+   "text": "There are two kinds of multiplication. The element-wise product multiplies matching entries: one times five, two times six, and so on.",
+   "dur": 8.537
+  },
+  {
+   "text": "It scales each number on its own, without mixing.",
+   "dur": 2.624
+  },
+  {
+   "text": "The matrix product does dot products of rows and columns instead.",
+   "dur": 3.881
+  },
+  {
+   "text": "So every output mixes all the inputs together.",
+   "dur": 2.713
+  },
+  {
+   "text": "Element-wise products appear in gates, masks and dropout. Matrix products are the heart of every layer.",
+   "dur": 6.512
+  },
+  {
+   "text": "For a function with one input and one output, the derivative is one slope. But layers take vectors in and give vectors out.",
+   "dur": 7.527
+  },
+  {
+   "text": "Here, three inputs and two outputs. Every output can depend on every input, so we need a slope for each pair.",
+   "dur": 6.568
+  },
+  {
+   "text": "That grid of slopes is called the Jacobian: two rows by three columns.",
+   "dur": 4.185
+  },
+  {
+   "text": "For a function applied to each number on its own, like ReLU, each output depends only on its own input, so only the diagonal is non-zero.",
+   "dur": 9.189
+  },
+  {
+   "text": "And for a linear layer, the Jacobian is simply the weight matrix itself.",
+   "dur": 4.085
+  },
+  {
+   "text": "A real layer might map four thousand and ninety-six numbers to four thousand and ninety-six. Its Jacobian would hold almost seventeen million slopes, for every single example. Far too big.",
+   "dur": 12.104
+  },
+  {
+   "text": "Backpropagation never builds it. Instead, it passes one vector of error signals backwards, and multiplies that vector by each layer’s Jacobian on the fly. This is called a vector Jacobian product.",
+   "dur": 13.424
+  },
+  {
+   "text": "That is why the backward pass costs only about twice the forward pass, whatever the size of the model.",
+   "dur": 5.728
+  },
+  {
+   "text": "Now a different tool: the singular value decomposition, or SVD. It says every matrix, however big, can be split into three simple steps.",
+   "dur": 9.261
+  },
+  {
+   "text": "First a rotation.",
+   "dur": 1.201
+  },
+  {
+   "text": "Then a stretch along each axis.",
+   "dur": 1.76
+  },
+  {
+   "text": "Then another rotation.",
+   "dur": 1.335
+  },
+  {
+   "text": "The stretch amounts are called singular values, and they come sorted from biggest to smallest.",
+   "dur": 5.032
+  },
+  {
+   "text": "The big ones carry the matrix’s real structure. The tiny ones contribute very little.",
+   "dur": 5.053
+  },
+  {
+   "text": "Here are the singular values of a typical matrix. A few are large, and then they fall away fast.",
+   "dur": 6.011
+  },
+  {
+   "text": "Keep only the top few, and drop the rest. A famous theorem says this gives the best possible approximation of that size.",
+   "dur": 7.553
+  },
+  {
+   "text": "This one idea powers compression, removing noise, principal component analysis, and the recommendation systems that guess which films you will like.",
+   "dur": 8.918
+  },
+  {
+   "text": "This is exactly why LoRA works. When you fine-tune a large model, the change to each weight matrix turns out to be low rank: only a few directions really matter.",
+   "dur": 10.036
+  },
+  {
+   "text": "So instead of learning the full change, LoRA learns two thin matrices, B and A, whose product approximates it.",
+   "dur": 6.564
+  },
+  {
+   "text": "For a four thousand by four thousand layer with rank sixteen, that is about one hundred and thirty thousand numbers instead of nearly seventeen million. Less than one percent.",
+   "dur": 10.241
+  },
+  {
+   "text": "That is how people fine-tune huge models on a single GPU.",
+   "dur": 4.116
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "The element-wise product scales; the matrix product mixes.",
+   "dur": 3.415
+  },
+  {
+   "text": "A Jacobian is a grid of slopes, one for each output and input.",
+   "dur": 3.906
+  },
+  {
+   "text": "Backprop passes a vector backwards and never builds the full Jacobian.",
+   "dur": 4.222
+  },
+  {
+   "text": "The SVD shows that every matrix is a rotation, a stretch, and a rotation.",
+   "dur": 5.119
+  },
+  {
+   "text": "Keeping the biggest singular values gives the best small version of a matrix.",
+   "dur": 4.351
+  },
+  {
+   "text": "And LoRA works because fine-tuning changes are low rank.",
+   "dur": 3.356
+  },
+  {
+   "text": "Next: tensors and PyTorch, where the math becomes code.",
+   "dur": 3.505
+  }
+ ]
+}

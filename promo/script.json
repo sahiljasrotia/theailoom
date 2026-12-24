@@ -1,0 +1,22 @@
+{
+  "voice": "af_heart",
+  "speed": 1.08,
+  "lines": [
+    "Everyone uses AI. Almost no one knows how it actually works.",
+    "The AI Loom teaches you, from zero to advanced. For free.",
+    "Thirty-six hands-on lessons, with playgrounds you can actually play with.",
+    "Thirty-five narrated, animated videos. From how text becomes numbers, to how a chatbot writes its answer.",
+    "Plus interview questions, a glossary, and a fourteen-week roadmap.",
+    "No sign-up. No ads. It even works offline.",
+    "Start learning today, at the AI Loom dot vercel dot app."
+  ],
+  "captions": [
+    "Everyone uses AI. Almost no one knows how it actually works.",
+    "The AI Loom teaches you, from zero to advanced. For free.",
+    "36 hands-on lessons, with playgrounds you can actually play with.",
+    "35 narrated, animated videos. From how text becomes numbers, to how a chatbot writes its answer.",
+    "Plus interview questions, a glossary, and a 14-week roadmap.",
+    "No sign-up. No ads. It even works offline.",
+    "Start learning today: theailoom.vercel.app"
+  ]
+}

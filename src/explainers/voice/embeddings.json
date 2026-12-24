@@ -1,0 +1,151 @@
+{
+ "src": "/explainers/embeddings/voice.mp3?v=2d893d1cba",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "How can a list of numbers hold the meaning of a word, or a whole page? About five minutes.",
+   "dur": 5.116
+  },
+  {
+   "text": "The idea is a map. Things that mean similar things are placed close together.",
+   "dur": 4.606
+  },
+  {
+   "text": "Imagine placing every word on a map, so that similar meanings sit close together.",
+   "dur": 4.722
+  },
+  {
+   "text": "Cat, kitten, dog and tiger gather in one area. Car and truck in another. Banana somewhere else.",
+   "dur": 5.843
+  },
+  {
+   "text": "A word’s position is just its coordinates: a list of numbers. That list is its **embedding**, or vector.",
+   "dur": 6.068
+  },
+  {
+   "text": "Our map has two dimensions so we can see it. Real embeddings have hundreds or thousands.",
+   "dur": 5.372
+  },
+  {
+   "text": "Pretend each dimension had a name: animal, size and danger.",
+   "dur": 3.962
+  },
+  {
+   "text": "A cat scores high on animal, low on size and danger. A tiger is high on all three.",
+   "dur": 5.59
+  },
+  {
+   "text": "A truck: not an animal, very big. So cat and tiger are closer to each other than either is to the truck.",
+   "dur": 6.079
+  },
+  {
+   "text": "In a real model, the dimensions have no names, and nobody chooses them. They are learned.",
+   "dur": 5.284
+  },
+  {
+   "text": "So where do the numbers come from? From context.",
+   "dur": 2.561
+  },
+  {
+   "text": "Cat and kitten fit the same gaps: the something sat on the mat and purred.",
+   "dur": 3.768
+  },
+  {
+   "text": "Training predicts missing or next words. Words that keep fitting the same gaps get pushed towards each other.",
+   "dur": 6.066
+  },
+  {
+   "text": "Every vector starts random. After billions of sentences, the map arranges itself.",
+   "dur": 5.363
+  },
+  {
+   "text": "A linguist put it neatly in 1957: you shall know a word by the company it keeps.",
+   "dur": 5.667
+  },
+  {
+   "text": "The map has structure. Going from man to king is a direction, roughly: add royalty.",
+   "dur": 5.003
+  },
+  {
+   "text": "Start at woman, move in the same direction…",
+   "dur": 2.348
+  },
+  {
+   "text": "…and you land near queen. word2vec showed this in 2013.",
+   "dur": 3.973
+  },
+  {
+   "text": "King minus man plus woman is close to queen. Meaning has become geometry.",
+   "dur": 4.818
+  },
+  {
+   "text": "To measure how close two meanings are, we usually compare directions, with **cosine similarity**. One means the same direction, zero means unrelated.",
+   "dur": 9.286
+  },
+  {
+   "text": "For vectors of length one, it is simple. Multiply matching numbers and add them up. Here: zero point four eight plus zero point four eight.",
+   "dur": 8.562
+  },
+  {
+   "text": "Zero point nine six: very similar.",
+   "dur": 2.265
+  },
+  {
+   "text": "Now a different vector. Zero point four eight minus zero point four eight is zero.",
+   "dur": 5.136
+  },
+  {
+   "text": "Unrelated.",
+   "dur": 0.805
+  },
+  {
+   "text": "That one calculation powers search, recommendations and retrieval for chatbots.",
+   "dur": 4.882
+  },
+  {
+   "text": "Text embedding models turn a whole sentence or page into one vector. Ask: how do I get my money back?",
+   "dur": 6.51
+  },
+  {
+   "text": "Compare that vector with the vectors of your documents. The refund policy scores highest.",
+   "dur": 5.164
+  },
+  {
+   "text": "They don’t share a single word, but they mean the same thing. One rule: embed documents and questions with the same model, or the maps won’t match.",
+   "dur": 8.603
+  },
+  {
+   "text": "Storing millions of these vectors and searching them fast is the job of a vector database.",
+   "dur": 5.491
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "An embedding is a list of coordinates on a map of meaning.",
+   "dur": 3.166
+  },
+  {
+   "text": "Its dimensions are learned by training, not named by people.",
+   "dur": 3.41
+  },
+  {
+   "text": "Words that appear in similar contexts end up close together.",
+   "dur": 3.318
+  },
+  {
+   "text": "Directions on the map carry meaning, like the step from man to king.",
+   "dur": 3.626
+  },
+  {
+   "text": "And cosine similarity finds text that means the same, even with different words.",
+   "dur": 4.74
+  },
+  {
+   "text": "Next: attention, the idea behind the transformer.",
+   "dur": 3.31
+  }
+ ]
+}

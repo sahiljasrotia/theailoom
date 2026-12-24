@@ -1,0 +1,362 @@
+import type { ExplainerSpec, VoiceTrack } from './engine';
+
+export interface ExplainerEntry {
+  id: string;
+  title: string;
+  blurb: string;
+  /** rounded length, shown on buttons before the script has loaded */
+  minutes: number;
+  /** lessons that show this video (the first one is its home) */
+  topics: string[];
+  /** lessons that list it under "More videos" without making it their main video */
+  also?: string[];
+  /** History page "How it works" section that shows it */
+  how?: string;
+  /** shown at the top of the History timeline */
+  history?: boolean;
+  load: () => Promise<{ default: ExplainerSpec }>;
+  /** pre-generated voice-over (npm run voice:video); without it the player uses the device's voice */
+  voice?: () => Promise<{ default: VoiceTrack }>;
+}
+
+/**
+ * Animated explainer videos. Scripts and voice timings are code-split and load on demand.
+ * After changing a script's subtitles, run `npm run voice:video <id>` and `npm run check:videos`.
+ */
+export const EXPLAINERS: ExplainerEntry[] = [
+  {
+    id: 'story-of-ai',
+    title: 'The Story of AI, from 1763 to Today',
+    blurb: 'Probability, the first neuron, two AI winters, deep learning, transformers, ChatGPT and agents.',
+    minutes: 6,
+    topics: ['what-is-ai'],
+    history: true,
+    load: () => import('./scripts/story-of-ai'),
+    voice: () => import('./voice/story-of-ai.json'),
+  },
+  {
+    id: 'math',
+    title: 'The Math Behind ML',
+    blurb: 'Vectors, the dot product, matrices and shapes, slopes, the gradient and the chain rule.',
+    minutes: 4,
+    topics: ['math-essentials'],
+    load: () => import('./scripts/math'),
+    voice: () => import('./voice/math.json'),
+  },
+  {
+    id: 'probability',
+    title: 'Probability & Statistics',
+    blurb: 'Chances, conditional probability, base rates, the bell curve, sample size and where it shows up in ML.',
+    minutes: 4,
+    topics: ['probability-statistics'],
+    load: () => import('./scripts/probability'),
+    voice: () => import('./voice/probability.json'),
+  },
+  {
+    id: 'how-machines-learn',
+    title: 'How a Machine Learns',
+    blurb: 'Model, loss and gradient descent, worked through with real numbers, then overfitting.',
+    minutes: 4,
+    topics: ['linear-regression', 'what-is-ai'],
+    how: 'ml',
+    load: () => import('./scripts/how-machines-learn'),
+    voice: () => import('./voice/how-machines-learn.json'),
+  },
+  {
+    id: 'logistic',
+    title: 'Logistic Regression',
+    blurb: 'A weighted score, the sigmoid, the decision boundary, log loss, softmax, and why it is one neuron.',
+    minutes: 4,
+    topics: ['logistic-regression'],
+    load: () => import('./scripts/logistic'),
+    voice: () => import('./voice/logistic.json'),
+  },
+  {
+    id: 'trees',
+    title: 'Decision Trees & Forests',
+    blurb: 'Twenty questions, choosing the purest split, overfitting, random forests and gradient boosting.',
+    minutes: 4,
+    topics: ['trees-ensembles'],
+    load: () => import('./scripts/trees'),
+    voice: () => import('./voice/trees.json'),
+  },
+  {
+    id: 'unsupervised',
+    title: 'Finding Patterns Without Labels',
+    blurb: 'Clustering, k-means step by step, PCA, anomaly detection and self-supervised learning.',
+    minutes: 4,
+    topics: ['unsupervised-learning'],
+    load: () => import('./scripts/unsupervised'),
+    voice: () => import('./voice/unsupervised.json'),
+  },
+  {
+    id: 'ml-workflow',
+    title: 'The ML Workflow',
+    blurb: 'Framing the decision, splitting data, leakage, baselines, reading errors and feature engineering.',
+    minutes: 4,
+    topics: ['ml-workflow'],
+    load: () => import('./scripts/ml-workflow'),
+    voice: () => import('./voice/ml-workflow.json'),
+  },
+  {
+    id: 'evaluation',
+    title: 'Is the Model Any Good?',
+    blurb: 'The accuracy trap, the confusion matrix, precision and recall, thresholds, MAE and honest testing.',
+    minutes: 4,
+    topics: ['evaluation-metrics'],
+    load: () => import('./scripts/evaluation'),
+    voice: () => import('./voice/evaluation.json'),
+  },
+  {
+    id: 'reinforcement-learning',
+    title: 'Learning by Trial and Error',
+    blurb: 'Agents and rewards, a tiny grid world, Q-values, exploring vs exploiting, deep RL and reward hacking.',
+    minutes: 4,
+    topics: ['reinforcement-learning'],
+    load: () => import('./scripts/reinforcement-learning'),
+    voice: () => import('./voice/reinforcement-learning.json'),
+  },
+  {
+    id: 'neural-networks',
+    title: 'Neural Networks & Backpropagation',
+    blurb: 'One neuron, layers, activations, the forward pass and how backprop assigns blame.',
+    minutes: 4,
+    topics: ['neural-networks', 'backpropagation'],
+    how: 'neural',
+    load: () => import('./scripts/neural-networks'),
+    voice: () => import('./voice/neural-networks.json'),
+  },
+  {
+    id: 'matrix-calculus',
+    title: 'Matrix Calculus & SVD',
+    blurb: 'Element-wise vs matrix products, Jacobians, how backprop stays cheap, the SVD, low rank and LoRA.',
+    minutes: 4,
+    topics: ['matrix-calculus-svd'],
+    load: () => import('./scripts/matrix-calculus'),
+    voice: () => import('./voice/matrix-calculus.json'),
+  },
+  {
+    id: 'tensors',
+    title: 'Tensors & PyTorch',
+    blurb: 'Shapes, devices, broadcasting, reshaping, autograd and the five-line training loop.',
+    minutes: 4,
+    topics: ['tensors-pytorch'],
+    load: () => import('./scripts/tensors'),
+    voice: () => import('./voice/tensors.json'),
+  },
+  {
+    id: 'training-deep-nets',
+    title: 'Training Deep Networks',
+    blurb: 'Vanishing gradients, SGD to Adam, learning rate schedules, initialisation, normalisation and residuals.',
+    minutes: 4,
+    topics: ['training-deep-nets'],
+    load: () => import('./scripts/training-deep-nets'),
+    voice: () => import('./voice/training-deep-nets.json'),
+  },
+  {
+    id: 'overfitting',
+    title: 'Why Models Memorise',
+    blurb: 'Underfit vs overfit, train/validation/test splits, loss curves, early stopping and regularisation.',
+    minutes: 4,
+    topics: ['overfitting-regularization'],
+    load: () => import('./scripts/overfitting'),
+    voice: () => import('./voice/overfitting.json'),
+  },
+  {
+    id: 'cnns',
+    title: 'How AI Sees Images',
+    blurb: 'Pixels as numbers, sliding filters, feature maps, pooling and the edges-to-objects hierarchy.',
+    minutes: 4,
+    topics: ['cnns'],
+    load: () => import('./scripts/cnns'),
+    voice: () => import('./voice/cnns.json'),
+  },
+  {
+    id: 'rnns',
+    title: 'Networks With Memory',
+    blurb: 'Why order matters, the recurrent loop, fading memory, LSTM gates, and why transformers took over.',
+    minutes: 4,
+    topics: ['rnns-sequences'],
+    load: () => import('./scripts/rnns'),
+    voice: () => import('./voice/rnns.json'),
+  },
+  {
+    id: 'diffusion',
+    title: 'How AI Makes Images',
+    blurb: 'Adding noise, learning to remove it, generating step by step, text guidance and latent diffusion.',
+    minutes: 4,
+    topics: ['generative-models'],
+    load: () => import('./scripts/diffusion'),
+    voice: () => import('./voice/diffusion.json'),
+  },
+  {
+    id: 'tokens',
+    title: 'How Tokens Are Created',
+    blurb: 'Why subwords, byte pair encoding step by step, token IDs, and what it explains about LLMs.',
+    minutes: 3,
+    topics: ['tokenization'],
+    how: 'tokens',
+    load: () => import('./scripts/tokens'),
+    voice: () => import('./voice/tokens.json'),
+  },
+  {
+    id: 'embeddings',
+    title: 'How Meaning Becomes a Vector',
+    blurb: 'Embeddings as coordinates, how they are learned, cosine similarity and semantic search.',
+    minutes: 4,
+    topics: ['embeddings'],
+    how: 'embeddings',
+    load: () => import('./scripts/embeddings'),
+    voice: () => import('./voice/embeddings.json'),
+  },
+  {
+    id: 'attention',
+    title: 'Attention & the Transformer',
+    blurb: 'Why RNNs struggled, queries, keys and values, multi-head attention and the decoder block.',
+    minutes: 4,
+    topics: ['attention-transformers', 'modern-llm-architecture'],
+    load: () => import('./scripts/attention'),
+    voice: () => import('./voice/attention.json'),
+  },
+  {
+    id: 'llm-data',
+    title: 'Before an LLM Is Trained',
+    blurb: 'The compute budget, collecting and cleaning text, removing duplicates, the data mix and pilot runs.',
+    minutes: 4,
+    topics: [],
+    also: ['llm-training', 'tokenization'],
+    load: () => import('./scripts/llm-data'),
+    voice: () => import('./voice/llm-data.json'),
+  },
+  {
+    id: 'llm-training',
+    title: 'How an LLM Is Trained',
+    blurb: 'Pretraining, the base model, fine-tuning, RLHF and DPO, reasoning with GRPO, and LoRA.',
+    minutes: 5,
+    topics: ['llm-training', 'fine-tuning', 'rl-for-llms'],
+    load: () => import('./scripts/llm-training'),
+    voice: () => import('./voice/llm-training.json'),
+  },
+  {
+    id: 'llm-real-world',
+    title: 'LLMs Meet the Real World',
+    blurb: 'Knowledge cutoffs, messy input, confident guesses, grounding with documents and tools, bad context and drift.',
+    minutes: 4,
+    topics: [],
+    also: ['rag', 'llm-evaluation', 'ai-safety'],
+    load: () => import('./scripts/llm-real-world'),
+    voice: () => import('./voice/llm-real-world.json'),
+  },
+  {
+    id: 'llm-evaluation',
+    title: 'Evaluating LLM Apps',
+    blurb: 'Eval sets, code checks, LLM judges and their biases, testing RAG, and evals on every change.',
+    minutes: 4,
+    topics: ['llm-evaluation'],
+    load: () => import('./scripts/llm-evaluation'),
+    voice: () => import('./voice/llm-evaluation.json'),
+  },
+  {
+    id: 'prompt-engineering',
+    title: 'Prompt Engineering',
+    blurb: 'Being specific, the parts of a prompt, few-shot examples, room to think, structured output and testing.',
+    minutes: 3,
+    topics: ['prompt-engineering'],
+    load: () => import('./scripts/prompt-engineering'),
+    voice: () => import('./voice/prompt-engineering.json'),
+  },
+  {
+    id: 'vector-databases',
+    title: 'How a Vector Database Stores & Searches',
+    blurb: 'Records, the write path, flat vs IVF vs HNSW, quantisation and filtering.',
+    minutes: 5,
+    topics: ['vector-databases'],
+    how: 'vectordb',
+    load: () => import('./scripts/vector-databases'),
+    voice: () => import('./voice/vector-databases.json'),
+  },
+  {
+    id: 'ask-a-chatbot',
+    title: 'What Happens When You Ask a Chatbot',
+    blurb: 'Retrieval, the prompt, tokens, the transformer, next-token probabilities and why models make things up.',
+    minutes: 4,
+    topics: ['rag', 'decoding-sampling'],
+    how: 'chat',
+    load: () => import('./scripts/ask-a-chatbot'),
+    voice: () => import('./voice/ask-a-chatbot.json'),
+  },
+  {
+    id: 'words-to-numbers',
+    title: 'From Words to Numbers',
+    blurb: 'One question followed as numbers: tokens, IDs, vectors, position, attention, layers, scores, chances and back to text, with the how and why of each step.',
+    minutes: 6,
+    topics: [],
+    also: ['tokenization', 'embeddings', 'attention-transformers', 'decoding-sampling'],
+    load: () => import('./scripts/words-to-numbers'),
+    voice: () => import('./voice/words-to-numbers.json'),
+  },
+  {
+    id: 'llm-search',
+    title: 'Searching With an LLM',
+    blurb: 'Your message, the decision to search, the web search, picking passages, cited answers and checking them.',
+    minutes: 4,
+    topics: [],
+    also: ['rag', 'agents-tool-use'],
+    load: () => import('./scripts/llm-search'),
+    voice: () => import('./voice/llm-search.json'),
+  },
+  {
+    id: 'agents',
+    title: 'AI Agents & Tool Use',
+    blurb: 'Tool calls, the think-act-observe loop, a worked run, memory, and staying safe.',
+    minutes: 4,
+    topics: ['agents-tool-use'],
+    load: () => import('./scripts/agents'),
+    voice: () => import('./voice/agents.json'),
+  },
+  {
+    id: 'serving',
+    title: 'Serving an LLM Fast',
+    blurb: 'Prefill and decode, why memory is the bottleneck, the KV cache, batching, quantisation and cost.',
+    minutes: 4,
+    topics: ['inference-serving'],
+    load: () => import('./scripts/serving'),
+    voice: () => import('./voice/serving.json'),
+  },
+  {
+    id: 'mlops',
+    title: 'From Notebook to Production',
+    blurb: 'Versioning, experiment tracking, automated pipelines, safe deploys, drift and monitoring, and LLMOps.',
+    minutes: 4,
+    topics: ['mlops'],
+    load: () => import('./scripts/mlops'),
+    voice: () => import('./voice/mlops.json'),
+  },
+  {
+    id: 'safety',
+    title: 'Keeping AI Safe',
+    blurb: 'The main risks, alignment, jailbreaks vs prompt injection, defence in depth, red teams and evals.',
+    minutes: 4,
+    topics: ['ai-safety'],
+    load: () => import('./scripts/safety'),
+    voice: () => import('./voice/safety.json'),
+  },
+  {
+    id: 'research',
+    title: 'Doing AI Research',
+    blurb: 'Reading papers, strong baselines, ablations, seeds and noise, is the gain real, and sharing the work.',
+    minutes: 4,
+    topics: ['ai-research-workflow'],
+    load: () => import('./scripts/research'),
+    voice: () => import('./voice/research.json'),
+  },
+];
+
+export const explainerById = new Map(EXPLAINERS.map((e) => [e.id, e]));
+/** the video a lesson shows (its own, or the first that lists it) */
+export const videoForTopic = (slug: string) => EXPLAINERS.find((e) => e.topics.includes(slug));
+/** videos a lesson lists under "More videos" */
+export const moreVideosForTopic = (slug: string) => EXPLAINERS.filter((e) => e.also?.includes(slug));
+export const videoForHow = (how: string) => EXPLAINERS.find((e) => e.how === how);
+/** keyed by id, for the voice and check scripts */
+export const EXPLAINER_MAP: Record<string, ExplainerEntry> = Object.fromEntries(EXPLAINERS.map((e) => [e.id, e]));

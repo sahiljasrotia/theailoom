@@ -1,0 +1,139 @@
+{
+ "src": "/explainers/neural-networks/voice.mp3?v=d3c93cfb5b",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "What is actually inside a neural network, and how does it learn? About five minutes.",
+   "dur": 4.741
+  },
+  {
+   "text": "It is just many simple calculators, stacked in layers, and one clever way of sharing out the blame.",
+   "dur": 5.797
+  },
+  {
+   "text": "Start with one artificial neuron. It receives numbers: here, two inputs, two and one.",
+   "dur": 5.28
+  },
+  {
+   "text": "Each input has a **weight**: how much this neuron cares about it. Here, half and minus one.",
+   "dur": 5.393
+  },
+  {
+   "text": "The neuron multiplies, adds everything up, and adds a **bias**. Half times two, minus one, plus a half: zero point five.",
+   "dur": 7.651
+  },
+  {
+   "text": "Then it passes the sum through an **activation**. The most common one, ReLU, keeps positives and turns negatives into zero.",
+   "dur": 7.627
+  },
+  {
+   "text": "That is all a neuron does. Weights and biases are the numbers training will adjust.",
+   "dur": 4.672
+  },
+  {
+   "text": "Why the activation? Without it, every layer is just multiplying and adding.",
+   "dur": 4.574
+  },
+  {
+   "text": "And a line of a line is still a line. A hundred layers would collapse into one.",
+   "dur": 4.299
+  },
+  {
+   "text": "The activation adds a bend. Stack enough bends, and a network can draw almost any shape you need: curves, spirals, faces.",
+   "dur": 7.665
+  },
+  {
+   "text": "Now connect neurons in layers. Every neuron in one layer feeds every neuron in the next.",
+   "dur": 5.281
+  },
+  {
+   "text": "Data flows left to right: this is the **forward pass**. Inputs go in, each layer transforms them, and the output layer gives the answer.",
+   "dur": 8.333
+  },
+  {
+   "text": "This small network already has forty-six weights and biases. Modern language models have billions.",
+   "dur": 5.648
+  },
+  {
+   "text": "In an image model, early layers learn to spot edges, later layers eyes and wheels, the last ones whole faces.",
+   "dur": 6.742
+  },
+  {
+   "text": "Nobody assigns those roles. Training discovers them.",
+   "dur": 3.158
+  },
+  {
+   "text": "The output is wrong, so there is a loss. But which of the forty-six numbers caused it?",
+   "dur": 4.713
+  },
+  {
+   "text": "**Backpropagation** answers that. It starts at the output and works backwards, layer by layer.",
+   "dur": 5.223
+  },
+  {
+   "text": "Using the chain rule from calculus, it works out for every single weight: if I nudged you, how much would the loss change?",
+   "dur": 7.073
+  },
+  {
+   "text": "That is the gradient. Then gradient descent nudges every weight a little in the direction that lowers the loss.",
+   "dur": 6.521
+  },
+  {
+   "text": "Forward pass, loss, backward pass, nudge. Repeat millions of times, and the loss falls.",
+   "dur": 5.14
+  },
+  {
+   "text": "The idea took off in 1986. It still trains every neural network today.",
+   "dur": 5.449
+  },
+  {
+   "text": "If the idea is from 1986, why did deep learning only take off around 2012? First, data: deep networks need millions of examples.",
+   "dur": 10.262
+  },
+  {
+   "text": "Second, compute. A network is mostly matrix multiplication, and GPUs do thousands of those at once.",
+   "dur": 6.927
+  },
+  {
+   "text": "Third, a set of tricks that keep training stable in very deep networks: ReLU, careful starting weights, normalisation and skip connections.",
+   "dur": 8.682
+  },
+  {
+   "text": "Together, they make networks with hundreds of layers train reliably.",
+   "dur": 3.693
+  },
+  {
+   "text": "Transformers, the networks behind ChatGPT, are built from these same parts, plus one more idea: attention.",
+   "dur": 7.225
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "A neuron takes a weighted sum, adds a bias, and applies an activation.",
+   "dur": 4.345
+  },
+  {
+   "text": "Activations let each layer bend the space, so stacks can draw any shape.",
+   "dur": 4.018
+  },
+  {
+   "text": "In the forward pass, inputs flow through the layers to an answer.",
+   "dur": 3.297
+  },
+  {
+   "text": "Backpropagation shares out the blame for the error to every weight.",
+   "dur": 3.598
+  },
+  {
+   "text": "And data, GPUs and a few tricks made deep networks practical.",
+   "dur": 4.063
+  },
+  {
+   "text": "Next: the matrix math under backpropagation.",
+   "dur": 2.6
+  }
+ ]
+}

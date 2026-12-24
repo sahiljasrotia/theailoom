@@ -1,0 +1,151 @@
+{
+ "src": "/explainers/rnns/voice.mp3?v=bad2aa5821",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "Language, speech and stock prices all arrive in order. A network that reads them needs some kind of memory.",
+   "dur": 6.702
+  },
+  {
+   "text": "Here is how recurrent networks gave it one, in about four minutes.",
+   "dur": 3.633
+  },
+  {
+   "text": "Dog bites man.",
+   "dur": 1.104
+  },
+  {
+   "text": "Man bites dog. Same words, very different news.",
+   "dur": 3.064
+  },
+  {
+   "text": "A plain network takes one fixed size input all at once, with no idea of what came before what. And sentences come in every length.",
+   "dur": 8.139
+  },
+  {
+   "text": "The idea of a recurrent network: read one item at a time, and carry a memory forward as you go.",
+   "dur": 6.081
+  },
+  {
+   "text": "Here is a recurrent neural network, or RNN, reading a sentence.",
+   "dur": 4.008
+  },
+  {
+   "text": "It reads the first word and builds a small memory, called the hidden state.",
+   "dur": 3.918
+  },
+  {
+   "text": "At the next word, it combines that memory with the new word to make an updated memory. And so on, word by word.",
+   "dur": 6.903
+  },
+  {
+   "text": "Each new memory is a function of the old memory and the current word. And the same weights are reused at every step, so it can read a sentence of any length.",
+   "dur": 9.019
+  },
+  {
+   "text": "By the end, the last hidden state sums up the whole sentence, ready to classify it or predict the next word.",
+   "dur": 6.347
+  },
+  {
+   "text": "But there is a problem. The keys that I left on the kitchen table yesterday, blank, missing.",
+   "dur": 5.229
+  },
+  {
+   "text": "To fill in the word are, the network must remember keys, about ten words back.",
+   "dur": 4.372
+  },
+  {
+   "text": "Squeezed through step after step, the early words fade. During training, the gradient shrinks at every step back. It is the vanishing gradient problem again, this time across time.",
+   "dur": 11.036
+  },
+  {
+   "text": "In practice, a plain RNN only remembers the last ten or so words well.",
+   "dur": 4.729
+  },
+  {
+   "text": "The fix, from 1997, is the long short term memory network, or LSTM. It adds a cell state: a conveyor belt that carries memory forward almost untouched.",
+   "dur": 11.514
+  },
+  {
+   "text": "Three gates control the belt. The forget gate decides what to drop.",
+   "dur": 3.902
+  },
+  {
+   "text": "The input gate decides what new information to store.",
+   "dur": 3.124
+  },
+  {
+   "text": "And the output gate decides what to reveal at this step.",
+   "dur": 3.131
+  },
+  {
+   "text": "Each gate is a small learned network, so the LSTM learns for itself what is worth keeping, for hundreds of steps.",
+   "dur": 7.137
+  },
+  {
+   "text": "The GRU is a popular simpler version, with just two gates.",
+   "dur": 3.952
+  },
+  {
+   "text": "LSTMs powered a decade of progress. In 2016, Google Translate switched to them, and quality jumped overnight.",
+   "dur": 7.943
+  },
+  {
+   "text": "They ran speech recognition in phone assistants.",
+   "dur": 2.495
+  },
+  {
+   "text": "They suggested the next word on your keyboard.",
+   "dur": 2.163
+  },
+  {
+   "text": "And they are still used to forecast prices, sensor readings and demand.",
+   "dur": 3.934
+  },
+  {
+   "text": "So why do chatbots not use RNNs? Because an RNN must read word by word. Word five hundred has to wait for word four hundred and ninety nine, so it is hard to spread the work across many GPUs.",
+   "dur": 13.052
+  },
+  {
+   "text": "Transformers, from 2017, read every word at once, and attention links any two words directly, however far apart. That let them train on vastly more data.",
+   "dur": 10.94
+  },
+  {
+   "text": "But the idea of a running memory is coming back, in new designs like state space models, which handle very long inputs efficiently.",
+   "dur": 7.974
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "Order matters for text, speech and anything over time.",
+   "dur": 3.263
+  },
+  {
+   "text": "An RNN reads one step at a time, carrying a hidden state forward.",
+   "dur": 4.203
+  },
+  {
+   "text": "Plain RNNs forget, because gradients vanish over many steps.",
+   "dur": 4.208
+  },
+  {
+   "text": "LSTMs add a cell state, with gates that decide what to keep.",
+   "dur": 3.734
+  },
+  {
+   "text": "They powered translation, speech recognition and keyboard suggestions.",
+   "dur": 4.146
+  },
+  {
+   "text": "And transformers took over, because they read everything at once.",
+   "dur": 3.325
+  },
+  {
+   "text": "Next: how AI can also create images, starting from noise.",
+   "dur": 3.723
+  }
+ ]
+}

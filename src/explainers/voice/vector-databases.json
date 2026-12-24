@@ -1,0 +1,195 @@
+{
+ "src": "/explainers/vector-databases/voice.mp3?v=f382c50d00",
+ "voice": "af_heart",
+ "produced": "2026-12-21",
+ "lines": [
+  {
+   "text": "Where do chatbots keep the documents they look things up in? Usually in a vector database. About six minutes.",
+   "dur": 6.437
+  },
+  {
+   "text": "It stores items next to their embeddings, and returns the closest ones to a question, fast.",
+   "dur": 5.316
+  },
+  {
+   "text": "Every item is a **record**. It has an ID, stable, so the same chunk can be updated later.",
+   "dur": 5.68
+  },
+  {
+   "text": "A vector: the embedding, used only to find the record.",
+   "dur": 3.203
+  },
+  {
+   "text": "The original text, which is what you actually show to the user or the language model.",
+   "dur": 4.528
+  },
+  {
+   "text": "And metadata, such as the source and department, used for filtering.",
+   "dur": 3.847
+  },
+  {
+   "text": "A vector cannot be turned back into its exact text, so the text has to be stored as well.",
+   "dur": 5.168
+  },
+  {
+   "text": "Saving a document takes four steps. Split it into chunks of a few hundred tokens.",
+   "dur": 4.766
+  },
+  {
+   "text": "Send each chunk to an embedding model, and get one vector back.",
+   "dur": 3.478
+  },
+  {
+   "text": "Write the record to a log on disk first, so a crash cannot lose it.",
+   "dur": 3.609
+  },
+  {
+   "text": "Then store the vector and text, and add the vector to the search index.",
+   "dur": 3.673
+  },
+  {
+   "text": "One rule to remember: if you change the embedding model, every record has to be embedded again.",
+   "dur": 5.668
+  },
+  {
+   "text": "Why not use an ordinary database index? An ordinary index sorts values, like names in a phone book.",
+   "dur": 6.45
+  },
+  {
+   "text": "But a point with fifteen hundred coordinates has no single useful order. Neighbours end up far apart in any sort.",
+   "dur": 7.09
+  },
+  {
+   "text": "You could check every vector. That is exact, but with a hundred million records, it is a hundred million comparisons for every question.",
+   "dur": 7.972
+  },
+  {
+   "text": "So vector databases make a trade: almost exact, but far faster. This is approximate nearest neighbour search.",
+   "dur": 6.967
+  },
+  {
+   "text": "The first big idea is **IVF**, the inverted file index. It starts by grouping the vectors.",
+   "dur": 5.932
+  },
+  {
+   "text": "k-means finds a centre for each group, and every vector is filed under its nearest centre.",
+   "dur": 5.149
+  },
+  {
+   "text": "When a question arrives, the database finds the nearest centres first.",
+   "dur": 3.71
+  },
+  {
+   "text": "Then it searches only those groups. With a thousand groups and ten searched, that is about one percent of the work.",
+   "dur": 6.222
+  },
+  {
+   "text": "The risk: a true neighbour just across a group border gets missed. Searching more groups fixes it, at a cost in speed.",
+   "dur": 6.811
+  },
+  {
+   "text": "The most popular index is **HNSW**. It links each vector to its near neighbours, like a map of roads.",
+   "dur": 6.82
+  },
+  {
+   "text": "It adds express layers on top, with fewer points and longer links. Motorways, then main roads, then streets.",
+   "dur": 6.656
+  },
+  {
+   "text": "A search starts at the top, and hops to whichever neighbour is closer to the question.",
+   "dur": 4.374
+  },
+  {
+   "text": "When it can’t get any closer, it drops down a layer and keeps going.",
+   "dur": 3.518
+  },
+  {
+   "text": "At the bottom it searches carefully around the best area, and returns the nearest results.",
+   "dur": 4.856
+  },
+  {
+   "text": "One setting matters most, ef_search: how many candidates to keep. Higher means better recall, but slower.",
+   "dur": 6.537
+  },
+  {
+   "text": "Vectors are big. A million vectors of fifteen hundred and thirty-six numbers, at four bytes each, take about six gigabytes.",
+   "dur": 7.469
+  },
+  {
+   "text": "Round each number to one byte, and it is four times smaller, for a small loss of accuracy.",
+   "dur": 5.457
+  },
+  {
+   "text": "Keep just the sign of each number, one bit, and it is thirty-two times smaller.",
+   "dur": 4.202
+  },
+  {
+   "text": "The trick is to search the small codes quickly, then re-check the best hundred candidates with the full vectors.",
+   "dur": 6.131
+  },
+  {
+   "text": "Real searches combine meaning with facts: similar to this question, and only from the support department.",
+   "dur": 6.313
+  },
+  {
+   "text": "If the database filters after searching, it may find five neighbours, discard four, and return just one.",
+   "dur": 6.419
+  },
+  {
+   "text": "Good databases filter during the search, skipping non-matches until they have enough.",
+   "dur": 4.868
+  },
+  {
+   "text": "And permissions must be filters. Never fetch another customer’s documents and ask the model to ignore them.",
+   "dur": 6.42
+  },
+  {
+   "text": "Which one? For a prototype or a few hundred thousand vectors, plain search in memory is fine.",
+   "dur": 5.329
+  },
+  {
+   "text": "If you already run Postgres, the pgvector extension adds vector columns and indexes.",
+   "dur": 5.635
+  },
+  {
+   "text": "For many millions of vectors and heavy filtering, use a dedicated vector database.",
+   "dur": 4.745
+  },
+  {
+   "text": "Whatever you pick, measure recall against exact search, and add keyword search for names and product codes.",
+   "dur": 6.33
+  },
+  {
+   "text": "You can watch flat, IVF and HNSW search side by side in the playground.",
+   "dur": 5.2
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "A record holds an ID, a vector, the text and metadata.",
+   "dur": 3.769
+  },
+  {
+   "text": "Documents are chunked, embedded, logged and indexed.",
+   "dur": 3.034
+  },
+  {
+   "text": "IVF searches only the nearest clusters.",
+   "dur": 2.53
+  },
+  {
+   "text": "HNSW hops down layers of a graph towards the answer.",
+   "dur": 3.941
+  },
+  {
+   "text": "Compress vectors, rescore the best, and filter during the search.",
+   "dur": 3.51
+  },
+  {
+   "text": "Next: what happens, step by step, when you ask a chatbot something.",
+   "dur": 3.948
+  }
+ ]
+}

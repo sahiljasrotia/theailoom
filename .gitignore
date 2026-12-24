@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-ssr
+.vercel
+.voice-cache
+*.log
+tsconfig.tsbuildinfo
+promo/build/
+.claude/settings.local.json

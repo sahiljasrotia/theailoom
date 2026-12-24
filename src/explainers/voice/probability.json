@@ -1,0 +1,159 @@
+{
+ "src": "/explainers/probability/voice.mp3?v=42834edac3",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "Every prediction a model makes is really a guess with a confidence attached.",
+   "dur": 4.36
+  },
+  {
+   "text": "Here is the probability and statistics you need to understand machine learning, in about four minutes.",
+   "dur": 5.374
+  },
+  {
+   "text": "A weather app says eighty percent chance of rain.",
+   "dur": 2.438
+  },
+  {
+   "text": "A spam filter says this email is zero point nine seven spam.",
+   "dur": 3.9
+  },
+  {
+   "text": "A chatbot thinks the next word is Paris, with ninety two percent probability.",
+   "dur": 4.468
+  },
+  {
+   "text": "Probability is a number from zero, impossible, to one, certain.",
+   "dur": 3.947
+  },
+  {
+   "text": "And statistics is how we learn those numbers from data.",
+   "dur": 3.097
+  },
+  {
+   "text": "Take one hundred emails. Thirty are spam, so before reading anything, the chance of spam is thirty percent.",
+   "dur": 6.37
+  },
+  {
+   "text": "Now count which ones contain the word free.",
+   "dur": 2.323
+  },
+  {
+   "text": "Twenty four spam emails do, and only seven normal ones.",
+   "dur": 3.533
+  },
+  {
+   "text": "So if an email says free, how likely is it to be spam?",
+   "dur": 3.238
+  },
+  {
+   "text": "Twenty four out of thirty one: about seventy seven percent. That is conditional probability: the chance of something, given what you have seen. Evidence updates your belief.",
+   "dur": 10.302
+  },
+  {
+   "text": "Here is a classic trap. A test is ninety nine percent accurate, for a disease that one in a thousand people have.",
+   "dur": 6.885
+  },
+  {
+   "text": "Test a thousand people. The one sick person tests positive.",
+   "dur": 3.588
+  },
+  {
+   "text": "But of the nine hundred and ninety nine healthy people, one percent also test positive. That is about ten false alarms.",
+   "dur": 7.495
+  },
+  {
+   "text": "So if you test positive, the chance you are actually sick is one in eleven. About nine percent, not ninety nine.",
+   "dur": 6.846
+  },
+  {
+   "text": "This is Bayes’ rule in action. Rare things stay rare, so always start from how common something is.",
+   "dur": 5.783
+  },
+  {
+   "text": "Measure lots of natural things, like people’s heights, and they pile up in a bell shape, called the normal distribution.",
+   "dur": 6.452
+  },
+  {
+   "text": "The mean is the centre. Say, one hundred and seventy centimetres.",
+   "dur": 3.84
+  },
+  {
+   "text": "The standard deviation is the typical spread. Say, seven centimetres.",
+   "dur": 4.387
+  },
+  {
+   "text": "About sixty eight percent of people fall within one spread of the mean, and ninety five percent within two.",
+   "dur": 5.549
+  },
+  {
+   "text": "So just two numbers can describe a whole pile of data. Models use this to spot what is normal and what is unusual.",
+   "dur": 6.977
+  },
+  {
+   "text": "Statistics also tells you when to trust a result. Test a new button with fifty users: fifty two percent click it, against forty eight for the old one. With so few users, that could easily be luck.",
+   "dur": 12.173
+  },
+  {
+   "text": "Get the same result from fifty thousand users, and it is almost certainly real.",
+   "dur": 4.383
+  },
+  {
+   "text": "Bigger samples mean less noise. This is why small differences need lots of data before you trust them, and why models need lots of examples.",
+   "dur": 8.325
+  },
+  {
+   "text": "You will meet these ideas everywhere. A classifier’s softmax turns raw scores into probabilities that add up to one.",
+   "dur": 7.244
+  },
+  {
+   "text": "Training uses cross entropy loss, which punishes a model hardest when it is confident and wrong.",
+   "dur": 5.739
+  },
+  {
+   "text": "Chatbots generate text by sampling the next word from a probability distribution.",
+   "dur": 4.739
+  },
+  {
+   "text": "And evaluation asks the statistician’s question: is this improvement real, or just noise?",
+   "dur": 5.796
+  },
+  {
+   "text": "In a sense, machine learning is statistics, at a huge scale.",
+   "dur": 3.422
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "Probability runs from zero, impossible, to one, certain.",
+   "dur": 3.517
+  },
+  {
+   "text": "Conditional probability updates the odds when you see evidence.",
+   "dur": 3.617
+  },
+  {
+   "text": "Always remember the base rate: rare things stay rare.",
+   "dur": 2.96
+  },
+  {
+   "text": "The normal curve is described by its mean and its spread.",
+   "dur": 3.167
+  },
+  {
+   "text": "Bigger samples mean less noise.",
+   "dur": 1.678
+  },
+  {
+   "text": "And softmax, cross entropy and sampling all build on these ideas.",
+   "dur": 3.918
+  },
+  {
+   "text": "Next, find out how a machine actually learns.",
+   "dur": 2.614
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "src": "/explainers/story-of-ai/voice.mp3?v=c54efbed87",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "The story of artificial intelligence, from an essay on probability to AI agents, in about six minutes.",
+   "dur": 6.597
+  },
+  {
+   "text": "It is a story of big promises, painful winters, and old ideas that finally worked once there was enough data and compute.",
+   "dur": 7.462
+  },
+  {
+   "text": "AI is built from much older maths. In 1763, Bayes showed how to update a belief when new evidence arrives.",
+   "dur": 8.32
+  },
+  {
+   "text": "In 1805, least squares fitted a line to noisy measurements. That is linear regression, the first learning from data.",
+   "dur": 8.169
+  },
+  {
+   "text": "In 1936, Alan Turing defined what a computer is: one machine that can run any step-by-step procedure.",
+   "dur": 7.78
+  },
+  {
+   "text": "In 1943, McCulloch and Pitts drew the first artificial neuron. It fired when its inputs crossed a threshold, but it could not learn.",
+   "dur": 8.968
+  },
+  {
+   "text": "And in 1948, Claude Shannon defined information, and generated fake English by predicting each next word. A tiny language model.",
+   "dur": 9.081
+  },
+  {
+   "text": "In 1950 Turing asked: can machines think? His test: can a person tell a machine from a human in a text chat?",
+   "dur": 7.418
+  },
+  {
+   "text": "In 1956, a summer workshop at Dartmouth gave the field its name: artificial intelligence.",
+   "dur": 6.238
+  },
+  {
+   "text": "Two years later, Frank Rosenblatt built the perceptron, a neural network that learned its weights from examples.",
+   "dur": 6.362
+  },
+  {
+   "text": "In 1966, ELIZA imitated a therapist with simple patterns. People confided in it anyway.",
+   "dur": 7.014
+  },
+  {
+   "text": "Then in 1969, a book proved that a single-layer perceptron cannot learn even simple functions like XOR.",
+   "dur": 7.94
+  },
+  {
+   "text": "Interest in neural networks collapsed, even though everyone expected human-level AI within a generation.",
+   "dur": 6.59
+  },
+  {
+   "text": "From the start there were two camps. One said: write intelligence down as rules.",
+   "dur": 4.608
+  },
+  {
+   "text": "Rules are clear, but brittle. A spammer changes one letter, and you need another rule. And another.",
+   "dur": 5.639
+  },
+  {
+   "text": "The other camp said: show the machine thousands of labelled examples, and let it find the patterns itself.",
+   "dur": 5.942
+  },
+  {
+   "text": "For decades the rule camp led. Today almost all of AI is the learning camp.",
+   "dur": 4.702
+  },
+  {
+   "text": "The hype did not survive the results. In the 1970s funding was cut: the first AI winter.",
+   "dur": 6.572
+  },
+  {
+   "text": "In the 1980s, expert systems brought money back: thousands of hand-written if-then rules for specialist jobs.",
+   "dur": 7.369
+  },
+  {
+   "text": "But rules conflicted, went out of date, and cost a fortune to maintain. A second winter followed.",
+   "dur": 5.693
+  },
+  {
+   "text": "Quietly, in 1986, the key algorithm arrived: backpropagation, which trains neural networks with many layers.",
+   "dur": 7.788
+  },
+  {
+   "text": "It works by passing the error backwards and nudging every weight. It still trains every modern AI model.",
+   "dur": 6.231
+  },
+  {
+   "text": "In 1997, IBM’s Deep Blue beat the chess world champion. The same year, the LSTM network was published.",
+   "dur": 9.328
+  },
+  {
+   "text": "In 2007, NVIDIA let programmers use graphics cards for general maths. Neural networks are mostly matrix multiplication, which GPUs do in parallel.",
+   "dur": 10.705
+  },
+  {
+   "text": "In 2009, ImageNet gave researchers millions of labelled images and a fair, shared test.",
+   "dur": 6.418
+  },
+  {
+   "text": "The web’s data, cheap GPU compute, and old neural network ideas were finally in the same place.",
+   "dur": 7.537
+  },
+  {
+   "text": "Then came 2012. In the ImageNet competition, the runner-up had a top-five error of about twenty-six percent.",
+   "dur": 7.569
+  },
+  {
+   "text": "AlexNet, a deep neural network trained on two gaming GPUs, got about fifteen.",
+   "dur": 5.172
+  },
+  {
+   "text": "It was not a small improvement. It was a different league, and the whole field switched to deep learning.",
+   "dur": 5.357
+  },
+  {
+   "text": "Speech recognition, translation and, in 2016, the game of Go followed.",
+   "dur": 5.071
+  },
+  {
+   "text": "In 2017, Google researchers published the transformer. It reads all the words at once and uses attention to connect them.",
+   "dur": 8.293
+  },
+  {
+   "text": "In 2018 came GPT and BERT: pre-train one model on huge amounts of text, then adapt it to many tasks.",
+   "dur": 8.055
+  },
+  {
+   "text": "In 2020, GPT-3 showed that a big enough model can learn a new task from a few examples in the prompt.",
+   "dur": 7.237
+  },
+  {
+   "text": "Labs had found scaling laws: more data, more parameters and more compute made models better, and predictably so.",
+   "dur": 7.07
+  },
+  {
+   "text": "On the thirtieth of November 2022, OpenAI released ChatGPT. It reached an estimated hundred million users in about two months.",
+   "dur": 9.931
+  },
+  {
+   "text": "The big step was not only size. Training with human feedback made a model useful to talk to.",
+   "dur": 5.518
+  },
+  {
+   "text": "In 2023, GPT-4 and Claude arrived, and open models spread quickly.",
+   "dur": 5.807
+  },
+  {
+   "text": "In 2024, reasoning models learned to think through a problem before answering.",
+   "dur": 5.17
+  },
+  {
+   "text": "And two Nobel prizes went to AI work: one for the foundations of neural networks, one for AlphaFold.",
+   "dur": 6.706
+  },
+  {
+   "text": "In 2025, DeepSeek-R1 showed strong reasoning could be trained and published openly.",
+   "dur": 6.253
+  },
+  {
+   "text": "Coding agents began to read whole projects, edit files and run the tests themselves.",
+   "dur": 5.115
+  },
+  {
+   "text": "Language models reached gold-medal level at the International Maths Olympiad.",
+   "dur": 4.54
+  },
+  {
+   "text": "Governments moved too: in 2026, the first EU transparency rules for AI began to apply.",
+   "dur": 7.023
+  },
+  {
+   "text": "And in 2026, mathematicians working with AI announced computer-checked proofs of famous open problems, including the Riemann hypothesis.",
+   "dur": 9.637
+  },
+  {
+   "text": "Some call this the start of AGI. There is no agreed definition, so always ask what was measured, and how.",
+   "dur": 6.617
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "The maths is old: probability, fitting lines, and the artificial neuron.",
+   "dur": 4.493
+  },
+  {
+   "text": "Writing rules was brittle. Learning from data won.",
+   "dur": 2.854
+  },
+  {
+   "text": "Winters came whenever the promises ran ahead of the results.",
+   "dur": 3.448
+  },
+  {
+   "text": "Data, GPUs and backpropagation together produced the 2012 breakthrough.",
+   "dur": 5.347
+  },
+  {
+   "text": "Transformers and scale led to ChatGPT, and now to agents.",
+   "dur": 4.152
+  },
+  {
+   "text": "Next: the math behind machine learning.",
+   "dur": 2.202
+  }
+ ]
+}

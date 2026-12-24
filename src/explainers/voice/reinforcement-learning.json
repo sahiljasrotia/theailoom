@@ -1,0 +1,155 @@
+{
+ "src": "/explainers/reinforcement-learning/voice.mp3?v=ed3046c349",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "Nobody gave AlphaGo the right move for every position. It learned by playing, winning and losing.",
+   "dur": 5.831
+  },
+  {
+   "text": "That is reinforcement learning. Here is how it works, in about four minutes.",
+   "dur": 4.005
+  },
+  {
+   "text": "Reinforcement learning has two parts. An agent, which chooses what to do.",
+   "dur": 4.343
+  },
+  {
+   "text": "And an environment: a game, a robot’s world, or a website.",
+   "dur": 3.785
+  },
+  {
+   "text": "The agent takes an action.",
+   "dur": 1.456
+  },
+  {
+   "text": "The environment answers with its new state and a reward: a number saying how good that was.",
+   "dur": 5.406
+  },
+  {
+   "text": "There are no right answers to copy. The agent’s goal is to collect as much reward as possible over time, and it learns how by trying.",
+   "dur": 8.222
+  },
+  {
+   "text": "Here is a tiny world. A robot starts top left. The trophy is bottom right.",
+   "dur": 4.84
+  },
+  {
+   "text": "Reaching the trophy is worth ten points. Falling into a red pit costs ten. And every step costs one, so shorter is better.",
+   "dur": 7.672
+  },
+  {
+   "text": "At first the robot wanders at random and falls into pits a lot. But each reward or penalty nudges what it does next time.",
+   "dur": 7.513
+  },
+  {
+   "text": "After a few hundred tries, it takes the shortest safe path every time. Nobody showed it the way.",
+   "dur": 5.568
+  },
+  {
+   "text": "The tricky part is that rewards often come late. In chess, you only find out you won at the very end. Which of your forty moves deserves the credit?",
+   "dur": 8.877
+  },
+  {
+   "text": "The answer is to learn values. A Q value estimates the total future reward of taking an action in a state.",
+   "dur": 6.684
+  },
+  {
+   "text": "From the start, going down is worth a little more than going right, so pick down.",
+   "dur": 4.389
+  },
+  {
+   "text": "After each step, the agent updates its estimate: the reward it just got, plus the best value it expects from where it landed.",
+   "dur": 7.474
+  },
+  {
+   "text": "Bit by bit, good outcomes flow back to the moves that led to them.",
+   "dur": 3.448
+  },
+  {
+   "text": "Every agent faces a dilemma. Exploit: do what has worked best so far, like going to your usual restaurant.",
+   "dur": 6.42
+  },
+  {
+   "text": "Or explore: try something new, like the place that just opened. It might be better, or worse.",
+   "dur": 5.625
+  },
+  {
+   "text": "Only exploiting, you may never find the best option. Only exploring, you never use what you learned.",
+   "dur": 5.799
+  },
+  {
+   "text": "A common trick, called epsilon greedy, explores a small fraction of the time, say ten percent, and explores less as the agent learns more.",
+   "dur": 8.765
+  },
+  {
+   "text": "Real problems have far too many states to keep a table of values. So deep reinforcement learning uses a neural network to estimate them.",
+   "dur": 8.474
+  },
+  {
+   "text": "In 2013, a network learned to play Atari games straight from the screen pixels.",
+   "dur": 5.344
+  },
+  {
+   "text": "In 2016, AlphaGo beat Lee Sedol, one of the best Go players in the world.",
+   "dur": 5.366
+  },
+  {
+   "text": "It has been used for robots, chip design, and cooling data centres.",
+   "dur": 3.954
+  },
+  {
+   "text": "And today it shapes large language models: RLHF and reasoning training are reinforcement learning, with the model as the agent.",
+   "dur": 8.363
+  },
+  {
+   "text": "One famous failure: researchers trained an agent on a boat racing game, rewarding it for points.",
+   "dur": 5.894
+  },
+  {
+   "text": "It found a lagoon where bonus targets kept reappearing, and circled there forever, crashing and catching fire, never finishing the race. It still beat human scores.",
+   "dur": 9.937
+  },
+  {
+   "text": "This is reward hacking. The agent optimises exactly the reward you wrote, not the goal you meant.",
+   "dur": 6.057
+  },
+  {
+   "text": "Reinforcement learning also needs huge numbers of tries, so it is usually trained in simulation before touching the real world.",
+   "dur": 7.901
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "An agent acts, and the environment returns a new state and a reward.",
+   "dur": 4.131
+  },
+  {
+   "text": "The goal is the most total reward over time.",
+   "dur": 2.486
+  },
+  {
+   "text": "Q values pass credit back to the moves that earned it.",
+   "dur": 2.763
+  },
+  {
+   "text": "Agents must balance exploring with exploiting.",
+   "dur": 2.5
+  },
+  {
+   "text": "Deep reinforcement learning uses a neural network to estimate values or choose actions.",
+   "dur": 5.506
+  },
+  {
+   "text": "And agents optimise the reward you wrote, so write it carefully.",
+   "dur": 3.537
+  },
+  {
+   "text": "Next: what is inside a neural network.",
+   "dur": 2.294
+  }
+ ]
+}

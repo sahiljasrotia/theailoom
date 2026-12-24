@@ -1,0 +1,187 @@
+{
+ "src": "/explainers/ml-workflow/voice.mp3?v=6954a39bbc",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "In a real machine learning project, the model is the easy part.",
+   "dur": 3.582
+  },
+  {
+   "text": "Most of the work, and most of the mistakes, are in the data. Here is the workflow, in about four minutes.",
+   "dur": 5.626
+  },
+  {
+   "text": "Say a company asks you to predict which customers will cancel. Before touching any data, ask: what decision will this prediction drive?",
+   "dur": 7.929
+  },
+  {
+   "text": "Here, the retention team can phone five hundred customers a week.",
+   "dur": 3.563
+  },
+  {
+   "text": "So what matters is this: of the five hundred customers we rank highest, how many really would have cancelled?",
+   "dur": 5.798
+  },
+  {
+   "text": "Not overall accuracy. The right metric follows from the decision, so framing comes first.",
+   "dur": 5.693
+  },
+  {
+   "text": "The workflow looks like this. Frame the problem.",
+   "dur": 2.578
+  },
+  {
+   "text": "Get the data, from logs, databases or labelling.",
+   "dur": 3.01
+  },
+  {
+   "text": "Explore it: look for missing values, duplicates and odd outliers.",
+   "dur": 3.979
+  },
+  {
+   "text": "Split it into training, validation and test sets, before anything else.",
+   "dur": 3.884
+  },
+  {
+   "text": "Build a simple baseline.",
+   "dur": 1.408
+  },
+  {
+   "text": "Then engineer features and train a real model.",
+   "dur": 2.747
+  },
+  {
+   "text": "Evaluate it, and look at the actual mistakes it makes, then go round again.",
+   "dur": 4.047
+  },
+  {
+   "text": "Finally, check the test set once, and ship it.",
+   "dur": 2.408
+  },
+  {
+   "text": "In practice, around eighty percent of the time goes on data work, not on the model.",
+   "dur": 4.775
+  },
+  {
+   "text": "Think of a student preparing for an exam. The training set is the practice exercises.",
+   "dur": 5.108
+  },
+  {
+   "text": "The validation set is the mock exams, which you use to choose how to teach.",
+   "dur": 4.407
+  },
+  {
+   "text": "And the test set is the real exam, sat only once. If you peek and adjust, the grade stops meaning anything.",
+   "dur": 6.458
+  },
+  {
+   "text": "How you split matters. For data over time, train on the past and test on the future, never a random shuffle.",
+   "dur": 6.771
+  },
+  {
+   "text": "If one customer has many rows, keep all of them on the same side, or the model just recognises the person.",
+   "dur": 6.618
+  },
+  {
+   "text": "And if one class is rare, keep the same ratio of it in every split.",
+   "dur": 3.915
+  },
+  {
+   "text": "The most common failure is leakage: information about the answer sneaks into the inputs.",
+   "dur": 5.056
+  },
+  {
+   "text": "Here, the cancellation reason is filled in only after a customer leaves.",
+   "dur": 4.36
+  },
+  {
+   "text": "So the model scores ninety-nine percent in testing, and is useless in real life, where that field is always empty.",
+   "dur": 6.815
+  },
+  {
+   "text": "Rule one: drop anything that only exists after the answer is known.",
+   "dur": 4.075
+  },
+  {
+   "text": "Rule two: fit any scaling or vocabulary on the training data only.",
+   "dur": 4.186
+  },
+  {
+   "text": "Rule three: remove duplicates that appear in both training and test. If a score looks too good, suspect leakage first.",
+   "dur": 7.343
+  },
+  {
+   "text": "Always start with a baseline: the simplest thing that could work. Here, flag anyone who has not logged in for two weeks. Thirty-one percent of its top five hundred really cancel.",
+   "dur": 10.823
+  },
+  {
+   "text": "A gradient boosted tree model gets fifty-two percent.",
+   "dur": 3.156
+  },
+  {
+   "text": "Without the baseline, you could not tell whether fifty-two percent is impressive or terrible.",
+   "dur": 5.03
+  },
+  {
+   "text": "Then read the mistakes. Look at fifty wrong predictions and you will usually spot a pattern, like a missing feature or bad labels.",
+   "dur": 7.632
+  },
+  {
+   "text": "Features are the inputs you hand the model. Scale numbers so they sit in similar ranges.",
+   "dur": 5.431
+  },
+  {
+   "text": "Turn categories, like country, into one column each.",
+   "dur": 3.22
+  },
+  {
+   "text": "Fill in missing values, and add a flag saying they were missing, because that can be a clue in itself.",
+   "dur": 5.405
+  },
+  {
+   "text": "Turn dates into useful facts, like the day of the week.",
+   "dur": 3.031
+  },
+  {
+   "text": "And combine columns, like price divided by area.",
+   "dur": 3.036
+  },
+  {
+   "text": "For images, audio and text, deep learning learns its own features from raw data. But for tables, good features and boosted trees still often win.",
+   "dur": 9.464
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "Frame the decision first, and the metric follows from it.",
+   "dur": 2.898
+  },
+  {
+   "text": "Most of the work is data, not the model.",
+   "dur": 2.281
+  },
+  {
+   "text": "Train, validation and test sets, and the test set is used only once.",
+   "dur": 4.342
+  },
+  {
+   "text": "Split by time and by person, and beware of leakage.",
+   "dur": 3.056
+  },
+  {
+   "text": "Always compare against a simple baseline, and read the errors.",
+   "dur": 3.495
+  },
+  {
+   "text": "And on tables, good features matter most.",
+   "dur": 2.295
+  },
+  {
+   "text": "Next: how to tell whether a model is any good.",
+   "dur": 2.499
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "src": "/explainers/research/voice.mp3?v=56929e1b4a",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "Thousands of AI papers appear every month, and many of their results do not hold up.",
+   "dur": 4.737
+  },
+  {
+   "text": "Here is the workflow behind a result people can trust, in about four minutes.",
+   "dur": 4.401
+  },
+  {
+   "text": "You cannot read every paper in full, so read in passes. First: the title, abstract, figures and conclusion. About ten minutes.",
+   "dur": 8.314
+  },
+  {
+   "text": "Second, for the promising ones: the method and the results.",
+   "dur": 3.184
+  },
+  {
+   "text": "Third, every detail, only for the few papers you will build on.",
+   "dur": 3.756
+  },
+  {
+   "text": "Reading widely shows you gaps. A good research question is narrow, testable, and cheap to try, like: where does a well known method break down?",
+   "dur": 8.717
+  },
+  {
+   "text": "Your new method must beat something. Compare it with a weak baseline, an old method with untuned settings, and almost any idea looks great.",
+   "dur": 8.309
+  },
+  {
+   "text": "A strong baseline is the best known method, tuned just as hard as yours.",
+   "dur": 4.306
+  },
+  {
+   "text": "Give them the same data split, the same compute budget, and the same tuning effort. That is a fair fight.",
+   "dur": 6.129
+  },
+  {
+   "text": "And log every run: the code version, the settings, the random seed and the data, so anyone can repeat it.",
+   "dur": 6.322
+  },
+  {
+   "text": "New methods usually combine several tricks. Which ones matter? An ablation removes one piece at a time and measures again.",
+   "dur": 7.432
+  },
+  {
+   "text": "Here, removing trick B drops the score by almost four points, while A and C barely matter. So B does the real work, and the paper should say so.",
+   "dur": 8.551
+  },
+  {
+   "text": "Ablations turn a recipe into an understanding.",
+   "dur": 2.772
+  },
+  {
+   "text": "Run exactly the same code with a different random seed, and the score changes. Sometimes by more than the gain a paper claims.",
+   "dur": 7.79
+  },
+  {
+   "text": "So run three to five seeds, and report the average and the spread, not your luckiest run.",
+   "dur": 5.214
+  },
+  {
+   "text": "The test set adds noise too. On one thousand questions at seventy percent, the score wobbles by about one and a half points from luck alone.",
+   "dur": 8.267
+  },
+  {
+   "text": "Method A averages seventy-one point two over five seeds. Method B averages seventy point six. Is A better?",
+   "dur": 7.286
+  },
+  {
+   "text": "The difference is zero point six.",
+   "dur": 1.755
+  },
+  {
+   "text": "But the noise in that difference is about zero point six too.",
+   "dur": 3.355
+  },
+  {
+   "text": "Their ratio, the t statistic, is about one. To be confident, you would want it above about two point three.",
+   "dur": 6.552
+  },
+  {
+   "text": "So the data do not show that A is better. Run more seeds, or honestly report a tie.",
+   "dur": 5.024
+  },
+  {
+   "text": "With just one seed each, you might have seen a gap of nearly three points, and published a result that nobody could reproduce.",
+   "dur": 6.869
+  },
+  {
+   "text": "Then write it up. The abstract states the key result, with a number.",
+   "dur": 3.542
+  },
+  {
+   "text": "The method gives enough detail to rebuild it.",
+   "dur": 2.386
+  },
+  {
+   "text": "The experiments include the baselines and ablations.",
+   "dur": 2.956
+  },
+  {
+   "text": "And a limitations section says where it may fail. Reviewers trust papers that admit their limits.",
+   "dur": 5.438
+  },
+  {
+   "text": "Post a preprint on arXiv so it is public at once, and submit to a conference. Workshops are a friendly first step.",
+   "dur": 6.873
+  },
+  {
+   "text": "Finally, release the code with one command per result, and the trained weights if you can, so anyone can check your work.",
+   "dur": 6.726
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "Read papers in passes, and pick a narrow, testable question.",
+   "dur": 3.668
+  },
+  {
+   "text": "Beat a strong baseline that was tuned just as hard.",
+   "dur": 2.775
+  },
+  {
+   "text": "Ablate: remove one piece at a time to see what matters.",
+   "dur": 3.087
+  },
+  {
+   "text": "Run several seeds, and report the average and the spread.",
+   "dur": 3.211
+  },
+  {
+   "text": "Check whether a gain is bigger than the noise.",
+   "dur": 2.116
+  },
+  {
+   "text": "And write honestly, admit the limits, and release the code.",
+   "dur": 2.986
+  },
+  {
+   "text": "That is the whole series. Thanks for watching.",
+   "dur": 2.447
+  }
+ ]
+}

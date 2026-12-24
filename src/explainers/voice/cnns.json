@@ -1,0 +1,159 @@
+{
+ "src": "/explainers/cnns/voice.mp3?v=b177f0da7c",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "How does a computer recognise a cat in a photo? It never sees a cat, only numbers.",
+   "dur": 4.977
+  },
+  {
+   "text": "Here is how convolutional networks turn those numbers into an answer, in about four minutes.",
+   "dur": 5.147
+  },
+  {
+   "text": "To a computer, an image is a grid of numbers.",
+   "dur": 2.772
+  },
+  {
+   "text": "Each pixel is a brightness. Here we use zero to nine; real images use zero to two hundred and fifty five.",
+   "dur": 6.921
+  },
+  {
+   "text": "A colour image has three of these grids: red, green and blue.",
+   "dur": 3.635
+  },
+  {
+   "text": "Even a small photo, two hundred and twenty four pixels square, is over a hundred and fifty thousand numbers. This little one has a dark left half and a bright right half.",
+   "dur": 9.857
+  },
+  {
+   "text": "Why not feed those numbers into an ordinary neural network? First, the size. One layer of a thousand neurons would need a hundred and fifty million weights.",
+   "dur": 9.733
+  },
+  {
+   "text": "Second, it ignores layout. A cat in the corner and a cat in the middle would look like completely different inputs, so it would have to learn cats everywhere separately.",
+   "dur": 9.356
+  },
+  {
+   "text": "The fix: one small detector that slides across the whole image, looking for the same pattern everywhere.",
+   "dur": 6.121
+  },
+  {
+   "text": "Take a three by three patch of the image.",
+   "dur": 2.183
+  },
+  {
+   "text": "And a three by three filter: minus one, zero, plus one, on every row.",
+   "dur": 4.595
+  },
+  {
+   "text": "Multiply each pair and add them up. Here we get twenty seven.",
+   "dur": 3.516
+  },
+  {
+   "text": "Over a flat area, the pluses and minuses cancel out to zero. Over a dark to bright edge, you get a big number. So this filter detects vertical edges.",
+   "dur": 9.653
+  },
+  {
+   "text": "Slide it over every position and you get a new grid, called a feature map. And nobody designs these filters. Training learns their numbers, just like any other weights.",
+   "dur": 9.765
+  },
+  {
+   "text": "One layer has many filters, each looking for a different pattern: vertical edges, horizontal edges, diagonals, colours.",
+   "dur": 7.535
+  },
+  {
+   "text": "Sixty four filters give sixty four feature maps.",
+   "dur": 3
+  },
+  {
+   "text": "Then comes pooling. Split each map into two by two blocks.",
+   "dur": 3.634
+  },
+  {
+   "text": "And keep only the largest number in each.",
+   "dur": 2.146
+  },
+  {
+   "text": "The map shrinks to a quarter of its size, and if the cat moves by a pixel, the result barely changes.",
+   "dur": 6.019
+  },
+  {
+   "text": "Stack these layers and something remarkable happens. The first layer finds edges and colours.",
+   "dur": 5.351
+  },
+  {
+   "text": "The next combines edges into textures and corners.",
+   "dur": 2.94
+  },
+  {
+   "text": "Deeper layers combine those into parts: eyes, ears, paws.",
+   "dur": 3.873
+  },
+  {
+   "text": "And the last layers respond to whole objects.",
+   "dur": 2.5
+  },
+  {
+   "text": "Each layer builds on the one below, and sees a bigger area of the image. Nobody told it what an eye is. That structure comes from training on labelled photos.",
+   "dur": 9.637
+  },
+  {
+   "text": "At the end, the features go into a final layer that scores every class.",
+   "dur": 4.149
+  },
+  {
+   "text": "A softmax turns scores into probabilities: ninety two percent cat.",
+   "dur": 4.143
+  },
+  {
+   "text": "Training shows it millions of labelled photos. Each wrong guess nudges every filter a little, through backpropagation, exactly like any neural network.",
+   "dur": 9.676
+  },
+  {
+   "text": "In 2012, a CNN called AlexNet, trained on GPUs, won the ImageNet contest by a huge margin. That started the deep learning boom.",
+   "dur": 10.218
+  },
+  {
+   "text": "CNNs now power face unlock, medical scans and car cameras.",
+   "dur": 4.496
+  },
+  {
+   "text": "Newer vision transformers cut an image into patches and use attention instead, but the idea of learning features layer by layer remains.",
+   "dur": 8.483
+  },
+  {
+   "text": "You can try filters yourself in the playground.",
+   "dur": 2.276
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "To a computer, an image is a grid of numbers.",
+   "dur": 2.772
+  },
+  {
+   "text": "A small filter slides over it, looking for one pattern everywhere.",
+   "dur": 3.805
+  },
+  {
+   "text": "Many filters make feature maps, and pooling shrinks them.",
+   "dur": 3.102
+  },
+  {
+   "text": "Layer by layer, edges become parts, and parts become objects.",
+   "dur": 3.848
+  },
+  {
+   "text": "And all the filters are learned from labelled photos.",
+   "dur": 2.656
+  },
+  {
+   "text": "Next: how networks read sequences, like text and speech.",
+   "dur": 3.515
+  }
+ ]
+}

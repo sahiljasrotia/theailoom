@@ -1,0 +1,191 @@
+{
+ "src": "/explainers/llm-real-world/voice.mp3?v=3088ce385d",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "Training is over. Now the model meets real people, with real questions, about a world that keeps changing.",
+   "dur": 6.673
+  },
+  {
+   "text": "How does it cope? About four minutes.",
+   "dur": 1.901
+  },
+  {
+   "text": "A model learns from text collected up to a date, called its knowledge cutoff.",
+   "dur": 4.34
+  },
+  {
+   "text": "But people use it months, or years, later.",
+   "dur": 2.414
+  },
+  {
+   "text": "After training, the weights never change. Anything newer is simply not in them.",
+   "dur": 4.441
+  },
+  {
+   "text": "Ask who won yesterday’s match, and it cannot know, unless something tells it.",
+   "dur": 4.13
+  },
+  {
+   "text": "Models are often unsure of their own cutoff date, too, because the last few months are thin in their training data.",
+   "dur": 6.559
+  },
+  {
+   "text": "Real users do not type like textbooks.",
+   "dur": 2.231
+  },
+  {
+   "text": "Still, the model usually understands: what is the weather in Paris tomorrow?",
+   "dur": 4.286
+  },
+  {
+   "text": "Its training text was full of typos, slang and mixed languages, so messy input is mostly fine.",
+   "dur": 6.018
+  },
+  {
+   "text": "It is weaker in languages that were rare in its training data,",
+   "dur": 3.176
+  },
+  {
+   "text": "and with unusual formats, such as huge tables. And understanding the question is one thing. Answering it is another.",
+   "dur": 7.084
+  },
+  {
+   "text": "Some things the model never saw: your company’s rules, news after its cutoff, and rare facts that barely appear online.",
+   "dur": 7.214
+  },
+  {
+   "text": "Ask it: what is our refund window?",
+   "dur": 1.855
+  },
+  {
+   "text": "It answers: thirty days. Fluent, confident, and wrong.",
+   "dur": 3.359
+  },
+  {
+   "text": "It never saw your policy, so it wrote what refund policies usually say. The real answer is fourteen days.",
+   "dur": 6.34
+  },
+  {
+   "text": "Unless it was trained to admit gaps, it rarely says I don’t know. This is called a hallucination.",
+   "dur": 5.628
+  },
+  {
+   "text": "The fix is to stop relying on memory.",
+   "dur": 2.192
+  },
+  {
+   "text": "Give the model the facts in its context, at the moment it answers. It reads them fresh.",
+   "dur": 5.101
+  },
+  {
+   "text": "You can paste a document,",
+   "dur": 1.46
+  },
+  {
+   "text": "retrieve the right passage from a database, which is RAG,",
+   "dur": 3.303
+  },
+  {
+   "text": "or let it call a tool, such as a search engine, a calculator or your order system.",
+   "dur": 4.622
+  },
+  {
+   "text": "Now it answers from your actual policy, and can point to where it found it.",
+   "dur": 4.062
+  },
+  {
+   "text": "Context windows now hold from about a hundred thousand to over a million tokens, so a lot fits.",
+   "dur": 5.942
+  },
+  {
+   "text": "But grounding has its own risk. The model tends to trust whatever is in its context.",
+   "dur": 5.154
+  },
+  {
+   "text": "An old document gives an old answer.",
+   "dur": 2.235
+  },
+  {
+   "text": "Two sources that disagree can be blended into something neither of them said.",
+   "dur": 4.18
+  },
+  {
+   "text": "And text on a web page can try to give the model orders. This is called **prompt injection**.",
+   "dur": 5.339
+  },
+  {
+   "text": "Defences: use trusted, dated sources,",
+   "dur": 2.623
+  },
+  {
+   "text": "treat retrieved text as data, never as instructions,",
+   "dur": 3.194
+  },
+  {
+   "text": "and limit what the model’s tools are allowed to do.",
+   "dur": 2.593
+  },
+  {
+   "text": "Garbage in the context means garbage in the answer.",
+   "dur": 2.934
+  },
+  {
+   "text": "And the world keeps moving. New products, new slang, new kinds of questions. Over time, real use drifts away from the training data.",
+   "dur": 8.195
+  },
+  {
+   "text": "So teams monitor real conversations, with users’ consent,",
+   "dur": 3.703
+  },
+  {
+   "text": "collect the failures,",
+   "dur": 1.115
+  },
+  {
+   "text": "add them to their tests so they stay fixed,",
+   "dur": 2.285
+  },
+  {
+   "text": "and update. Changing documents takes minutes. Retraining takes weeks.",
+   "dur": 4.258
+  },
+  {
+   "text": "Then repeat.",
+   "dur": 0.868
+  },
+  {
+   "text": "New model versions move the cutoff forward, but the gap starts opening again on day one.",
+   "dur": 5.003
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "Its knowledge is frozen at a cutoff date.",
+   "dur": 2.304
+  },
+  {
+   "text": "Messy input is usually fine.",
+   "dur": 1.834
+  },
+  {
+   "text": "Facts it never saw lead to confident guesses.",
+   "dur": 2.523
+  },
+  {
+   "text": "So ground it with documents, retrieval and tools.",
+   "dur": 2.808
+  },
+  {
+   "text": "Check what goes into its context, and keep monitoring real use.",
+   "dur": 3.856
+  },
+  {
+   "text": "Next: how to test whether an LLM app is any good.",
+   "dur": 3.066
+  }
+ ]
+}

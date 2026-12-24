@@ -1,0 +1,159 @@
+{
+ "src": "/explainers/evaluation/voice.mp3?v=633bb90b50",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "A model is ninety nine percent accurate. Sounds great. It might be useless.",
+   "dur": 4.573
+  },
+  {
+   "text": "Here is how to measure models properly, in about four minutes.",
+   "dur": 3.334
+  },
+  {
+   "text": "Say you check ten thousand card payments, and one hundred are fraud. That is one percent.",
+   "dur": 4.996
+  },
+  {
+   "text": "Now take a lazy model that always says not fraud. It never catches a single fraud.",
+   "dur": 5.297
+  },
+  {
+   "text": "Its accuracy? Ninety nine percent, because ninety nine percent of payments really are fine.",
+   "dur": 5.435
+  },
+  {
+   "text": "Accuracy hides failure when one class is rare. We need better measures.",
+   "dur": 4.095
+  },
+  {
+   "text": "A better model flags some payments. Compare its flags with the truth, and every payment lands in one of four boxes. This is the confusion matrix.",
+   "dur": 9.212
+  },
+  {
+   "text": "Eighty frauds were caught. These are true positives.",
+   "dur": 2.75
+  },
+  {
+   "text": "One hundred and twenty fine payments were flagged by mistake. False alarms, or false positives.",
+   "dur": 5.978
+  },
+  {
+   "text": "Twenty frauds slipped through. Missed, or false negatives.",
+   "dur": 3.281
+  },
+  {
+   "text": "And nine thousand seven hundred and eighty fine payments were correctly let through.",
+   "dur": 4.572
+  },
+  {
+   "text": "Every useful metric is built from these four numbers.",
+   "dur": 2.89
+  },
+  {
+   "text": "Precision asks: of everything the model flagged, how much was really fraud? Eighty out of two hundred. Forty percent.",
+   "dur": 7.043
+  },
+  {
+   "text": "Recall asks: of all the real fraud, how much did we catch? Eighty out of one hundred. Eighty percent.",
+   "dur": 6.069
+  },
+  {
+   "text": "So precision is about trusting a yes. Recall is about not missing anything.",
+   "dur": 4.383
+  },
+  {
+   "text": "The model gives each payment a probability, and you choose the cut-off for calling it fraud.",
+   "dur": 4.929
+  },
+  {
+   "text": "A strict cut-off of zero point nine flags only sure cases. Precision is high, but recall drops to forty percent.",
+   "dur": 7.563
+  },
+  {
+   "text": "At zero point five, we get the numbers we just saw.",
+   "dur": 2.93
+  },
+  {
+   "text": "Drop it to zero point one and you catch almost everything, but most flags are false alarms.",
+   "dur": 5.642
+  },
+  {
+   "text": "Which matters more depends on the cost of each mistake. Missing a cancer is far worse than an extra check, so screening favours recall.",
+   "dur": 7.999
+  },
+  {
+   "text": "A spam filter that hides a real email is annoying, so it favours precision.",
+   "dur": 4.4
+  },
+  {
+   "text": "When you need one number, the F1 score combines both.",
+   "dur": 3.167
+  },
+  {
+   "text": "Predicting numbers, like house prices, needs different metrics. Here the errors are ten, twenty and five thousand.",
+   "dur": 6.645
+  },
+  {
+   "text": "Mean absolute error averages their size: about eleven point seven thousand. Easy to explain.",
+   "dur": 6.16
+  },
+  {
+   "text": "Root mean squared error squares them first, so one big miss counts much more.",
+   "dur": 4.268
+  },
+  {
+   "text": "And R squared says how much of the variation in prices the model explains, from zero to one.",
+   "dur": 5.45
+  },
+  {
+   "text": "Finally, measure honestly. Compute metrics on a test set the model never saw.",
+   "dur": 4.718
+  },
+  {
+   "text": "Always compare with a simple baseline, like always guessing the most common answer. Our ninety nine percent model was exactly that.",
+   "dur": 7.907
+  },
+  {
+   "text": "With little data, use cross validation: split it several ways and average the scores.",
+   "dur": 5.191
+  },
+  {
+   "text": "And watch for leakage, where information about the answer sneaks into the inputs and makes scores look too good to be true.",
+   "dur": 6.768
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "Accuracy misleads when one class is rare.",
+   "dur": 2.528
+  },
+  {
+   "text": "The confusion matrix counts what was caught, false alarms, misses, and what was correctly let through.",
+   "dur": 5.786
+  },
+  {
+   "text": "Precision tells you whether to trust a yes. Recall tells you whether anything was missed.",
+   "dur": 4.707
+  },
+  {
+   "text": "The threshold trades one for the other, and F1 balances them.",
+   "dur": 3.67
+  },
+  {
+   "text": "For number predictions, use mean absolute error, root mean squared error, and R squared.",
+   "dur": 5.07
+  },
+  {
+   "text": "And always test on held-out data, against a simple baseline.",
+   "dur": 3.663
+  },
+  {
+   "text": "Next: how AI learns by trial and error.",
+   "dur": 2.331
+  }
+ ]
+}

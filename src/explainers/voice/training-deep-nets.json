@@ -1,0 +1,167 @@
+{
+ "src": "/explainers/training-deep-nets/voice.mp3?v=fa834f9393",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "For decades, deep networks with many layers were almost impossible to train.",
+   "dur": 4.652
+  },
+  {
+   "text": "A handful of tricks changed that. Here they are, in about four minutes.",
+   "dur": 3.76
+  },
+  {
+   "text": "Backpropagation sends the error signal backwards through every layer, multiplying as it goes.",
+   "dur": 5.443
+  },
+  {
+   "text": "Multiply many numbers smaller than one, and the signal fades to almost nothing.",
+   "dur": 4.456
+  },
+  {
+   "text": "The early layers barely learn. This is the vanishing gradient problem.",
+   "dur": 4.149
+  },
+  {
+   "text": "Multiply many numbers bigger than one, and it explodes instead, and training falls apart.",
+   "dur": 5.178
+  },
+  {
+   "text": "So the challenge is to keep the signal at a healthy size, all the way through the network.",
+   "dur": 4.775
+  },
+  {
+   "text": "The optimiser decides how to step downhill on the loss. Plain stochastic gradient descent, or SGD, steps using a small random batch of examples at a time. Cheap and noisy, but it works.",
+   "dur": 13.053
+  },
+  {
+   "text": "Momentum is like a ball rolling downhill: it keeps going in the direction it was moving, so it smooths out the noise and rolls through small bumps.",
+   "dur": 8.435
+  },
+  {
+   "text": "Adam adds one more idea: every weight gets its own step size, bigger for weights that rarely change, smaller for ones that jump around.",
+   "dur": 8.564
+  },
+  {
+   "text": "Adam, and its cousin AdamW, are the default choice for most deep learning today.",
+   "dur": 4.92
+  },
+  {
+   "text": "The learning rate is the size of each step. Too high, and training bounces around or blows up.",
+   "dur": 5.501
+  },
+  {
+   "text": "Too low, and it crawls along forever.",
+   "dur": 2.099
+  },
+  {
+   "text": "Just right, and the loss falls steadily.",
+   "dur": 1.988
+  },
+  {
+   "text": "Most training uses a schedule: start with a short warm up at a tiny rate, rise to the full rate, then slowly decay it so the model settles into a good spot.",
+   "dur": 9.382
+  },
+  {
+   "text": "If you can tune only one setting, tune this one.",
+   "dur": 2.544
+  },
+  {
+   "text": "Where the weights start matters too. Start them too big, and the signals explode as they pass through the layers.",
+   "dur": 5.865
+  },
+  {
+   "text": "Too small, and they fade away.",
+   "dur": 1.681
+  },
+  {
+   "text": "Xavier and He initialisation pick random starting weights, scaled by how many inputs each neuron has.",
+   "dur": 6.702
+  },
+  {
+   "text": "The goal is that each layer passes on signals with about the same spread it received, so nothing vanishes or explodes at the start.",
+   "dur": 7.722
+  },
+  {
+   "text": "Normalisation layers, like batch norm and layer norm, rescale each layer’s outputs back to a steady range as the data flows through. Training becomes faster and much more stable.",
+   "dur": 11.131
+  },
+  {
+   "text": "Residual connections are a shortcut: a layer’s output is its result plus its own input.",
+   "dur": 5.543
+  },
+  {
+   "text": "That gives the gradient a clear path straight back to the early layers, which is what let networks go from about twenty layers to more than a hundred.",
+   "dur": 7.992
+  },
+  {
+   "text": "Every transformer block uses both: layer norm, and residual connections.",
+   "dur": 4.787
+  },
+  {
+   "text": "Put it together, and a typical modern recipe looks like this.",
+   "dur": 3.317
+  },
+  {
+   "text": "AdamW as the optimiser.",
+   "dur": 1.995
+  },
+  {
+   "text": "A warm up, then a smooth decay of the learning rate.",
+   "dur": 2.674
+  },
+  {
+   "text": "Carefully scaled starting weights.",
+   "dur": 1.706
+  },
+  {
+   "text": "Residual connections and layer norm.",
+   "dur": 2.188
+  },
+  {
+   "text": "Dropout and weight decay against overfitting.",
+   "dur": 2.443
+  },
+  {
+   "text": "And safety nets: clip gradients that get too big, and use sixteen bit maths for speed.",
+   "dur": 5.258
+  },
+  {
+   "text": "Then watch the loss curves closely, and change one thing at a time.",
+   "dur": 3.758
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "Deep networks suffer from vanishing and exploding gradients.",
+   "dur": 3.443
+  },
+  {
+   "text": "Adam combines momentum with a step size for every weight.",
+   "dur": 3.532
+  },
+  {
+   "text": "The learning rate matters most: warm it up, then decay it.",
+   "dur": 3.051
+  },
+  {
+   "text": "Scaled initialisation keeps signals steady from the start.",
+   "dur": 3.269
+  },
+  {
+   "text": "Normalisation and residual connections make very deep networks trainable.",
+   "dur": 4.482
+  },
+  {
+   "text": "And always watch the loss, changing one thing at a time.",
+   "dur": 2.996
+  },
+  {
+   "text": "Next: why models memorise, and how to stop it.",
+   "dur": 2.999
+  }
+ ]
+}

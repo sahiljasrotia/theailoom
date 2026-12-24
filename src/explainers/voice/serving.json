@@ -1,0 +1,143 @@
+{
+ "src": "/explainers/serving/voice.mp3?v=cb6bf53f02",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "A model is trained once. Serving it to millions of people happens every second, and that is where most of the cost is.",
+   "dur": 7.041
+  },
+  {
+   "text": "Here is how LLMs are served fast and cheaply, in about four minutes.",
+   "dur": 4.202
+  },
+  {
+   "text": "Generating a reply has two phases. First, prefill: the model reads your whole prompt at once, in parallel. GPUs love that.",
+   "dur": 8.382
+  },
+  {
+   "text": "Then decode: it writes the answer one token at a time, and every single token needs another pass through all of the model’s weights.",
+   "dur": 7.763
+  },
+  {
+   "text": "So users feel two speeds: how long until the first word appears, and how fast the words then stream.",
+   "dur": 5.982
+  },
+  {
+   "text": "Why is decoding slow? A seventy billion parameter model, stored in sixteen bit numbers, is about a hundred and forty gigabytes.",
+   "dur": 8.06
+  },
+  {
+   "text": "For every token, the GPU has to read all of it from memory.",
+   "dur": 3.877
+  },
+  {
+   "text": "Even at three thousand gigabytes per second, that is only about twenty tokens a second for one user.",
+   "dur": 5.885
+  },
+  {
+   "text": "So the limit is not the maths. It is moving the numbers around. Most serving tricks attack exactly that.",
+   "dur": 5.935
+  },
+  {
+   "text": "Remember attention: each new token looks back at the keys and values of every earlier token.",
+   "dur": 5.62
+  },
+  {
+   "text": "Without a cache, writing token five hundred would recompute those for all four hundred and ninety nine tokens before it.",
+   "dur": 7.181
+  },
+  {
+   "text": "With a KV cache, the model stores them once and adds one new row per step. Much faster.",
+   "dur": 5.562
+  },
+  {
+   "text": "The price is memory. Long conversations and many users can fill a GPU with cache.",
+   "dur": 5.528
+  },
+  {
+   "text": "So servers manage it like computer memory, in small pages, share cached prompts between requests, and use model designs that keep the cache small.",
+   "dur": 8.921
+  },
+  {
+   "text": "Here is the biggest trick. If the GPU reads all the weights to make one user’s token, it might as well use them for many users at once.",
+   "dur": 8.327
+  },
+  {
+   "text": "Batch sixty four requests together, and the GPU makes sixty four tokens for roughly the cost of one. Total throughput jumps.",
+   "dur": 8.071
+  },
+  {
+   "text": "Modern servers use continuous batching: a new request joins the moment another one finishes, so the GPU never sits idle.",
+   "dur": 8.2
+  },
+  {
+   "text": "The trade-off: bigger batches are cheaper per token, but each user’s stream gets a little slower.",
+   "dur": 5.555
+  },
+  {
+   "text": "Other tricks make the model itself cheaper. Quantisation stores weights in eight or four bits instead of sixteen. Two to four times less memory, with little loss in quality.",
+   "dur": 10.468
+  },
+  {
+   "text": "Distillation trains a small model to copy a big one, keeping much of its skill at a fraction of the cost.",
+   "dur": 6.071
+  },
+  {
+   "text": "And speculative decoding lets a small, fast model draft a few tokens ahead.",
+   "dur": 5.099
+  },
+  {
+   "text": "The big model checks them all in one pass and keeps the ones it agrees with. The output is the same, just faster.",
+   "dur": 6.655
+  },
+  {
+   "text": "This is why API prices look the way they do. Input tokens are cheap, especially when a repeated prompt is cached.",
+   "dur": 7.453
+  },
+  {
+   "text": "Output tokens cost several times more, because each one needs its own decode step.",
+   "dur": 4.99
+  },
+  {
+   "text": "Open source engines like vLLM, TensorRT-LLM and SGLang put all of these tricks together.",
+   "dur": 7.69
+  },
+  {
+   "text": "For your own apps: cache shared prompts, keep outputs short, and use the smallest model that does the job well.",
+   "dur": 6.476
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "Prefill reads the whole prompt. Decode writes the answer one token at a time.",
+   "dur": 4.668
+  },
+  {
+   "text": "Decoding is limited by memory speed, not by maths.",
+   "dur": 3.307
+  },
+  {
+   "text": "The KV cache stores keys and values so they are never recomputed.",
+   "dur": 3.975
+  },
+  {
+   "text": "Batching serves many users for each read of the weights.",
+   "dur": 2.846
+  },
+  {
+   "text": "Quantisation, distillation and speculative decoding make models cheaper and faster.",
+   "dur": 5.274
+  },
+  {
+   "text": "And output tokens cost the most, so keep them lean.",
+   "dur": 3.008
+  },
+  {
+   "text": "Next: running machine learning reliably in production.",
+   "dur": 3.01
+  }
+ ]
+}

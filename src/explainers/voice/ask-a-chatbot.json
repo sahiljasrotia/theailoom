@@ -1,0 +1,175 @@
+{
+ "src": "/explainers/ask-a-chatbot/voice.mp3?v=d58b4a9be8",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "You type a question and an answer streams back. What happens in between? About six minutes.",
+   "dur": 5.267
+  },
+  {
+   "text": "We will follow one question all the way through: how long do refunds take?",
+   "dur": 4.279
+  },
+  {
+   "text": "Step one. If the assistant has your company’s documents, it first turns the question into a vector.",
+   "dur": 5.763
+  },
+  {
+   "text": "A vector database returns the passages closest in meaning.",
+   "dur": 3.641
+  },
+  {
+   "text": "Here, the refund policy: refunds are paid within fourteen days.",
+   "dur": 3.861
+  },
+  {
+   "text": "This is called RAG: retrieval-augmented generation. A plain chatbot without documents skips this step.",
+   "dur": 6.382
+  },
+  {
+   "text": "Step two. The app builds one long text. First, its instructions.",
+   "dur": 4.116
+  },
+  {
+   "text": "Then the retrieved passage.",
+   "dur": 1.451
+  },
+  {
+   "text": "Then the conversation so far, and finally your question.",
+   "dur": 3.265
+  },
+  {
+   "text": "The model itself remembers nothing between messages. The app sends the whole conversation every time.",
+   "dur": 5.997
+  },
+  {
+   "text": "Step three. The text is split into tokens.",
+   "dur": 2.591
+  },
+  {
+   "text": "Each token becomes its ID number. The numbers here are made up.",
+   "dur": 3.681
+  },
+  {
+   "text": "And each ID is swapped for a vector from the model’s embedding table, plus information about its position.",
+   "dur": 6.147
+  },
+  {
+   "text": "A long prompt can easily be thousands of tokens, so thousands of vectors.",
+   "dur": 4.494
+  },
+  {
+   "text": "Step four. All those vectors pass through the transformer’s layers, dozens of them in a big model.",
+   "dur": 5.471
+  },
+  {
+   "text": "In the attention layers, refunds in your question connects with fourteen days in the passage.",
+   "dur": 4.917
+  },
+  {
+   "text": "At the end, the last vector holds everything the model needs to predict what comes next.",
+   "dur": 4.863
+  },
+  {
+   "text": "Step five. The model gives a score to every token in its vocabulary, tens of thousands of them, and turns them into probabilities.",
+   "dur": 8.115
+  },
+  {
+   "text": "After refunds take, fourteen is most likely, at seventy-one percent. Then up, about, between.",
+   "dur": 6.005
+  },
+  {
+   "text": "One token is chosen. At **temperature** zero, the most likely one, every time.",
+   "dur": 4.868
+  },
+  {
+   "text": "At higher temperatures, less likely tokens get a chance. Answers become more varied, and more creative, but riskier.",
+   "dur": 6.971
+  },
+  {
+   "text": "Step six. The chosen token is added to the text, and the whole model runs again for the next one.",
+   "dur": 5.794
+  },
+  {
+   "text": "Fourteen, then days, then from… one token per pass, until the sentence is done.",
+   "dur": 4.771
+  },
+  {
+   "text": "A **KV cache** keeps the work already done for earlier tokens, so each new step is fast.",
+   "dur": 5.36
+  },
+  {
+   "text": "When the model picks a special end token, it stops, and the IDs are turned back into text.",
+   "dur": 5.318
+  },
+  {
+   "text": "That is why answers appear word by word.",
+   "dur": 2.122
+  },
+  {
+   "text": "So where does the knowledge come from? The weights hold general patterns from training. Changing them means more training.",
+   "dur": 6.211
+  },
+  {
+   "text": "The prompt holds this conversation and anything pasted in.",
+   "dur": 3.328
+  },
+  {
+   "text": "The vector database holds your documents, and can be updated at any time.",
+   "dur": 4.086
+  },
+  {
+   "text": "And tools, like a web search or an order system, give live information.",
+   "dur": 3.972
+  },
+  {
+   "text": "To teach a chatbot new facts, it is usually better to update its documents or tools, not its weights.",
+   "dur": 6.217
+  },
+  {
+   "text": "One last thing. At step five, there is always some most likely token, even when the model does not know the answer.",
+   "dur": 6.797
+  },
+  {
+   "text": "So a fluent guess can look exactly like a fact. This is called a hallucination.",
+   "dur": 4.699
+  },
+  {
+   "text": "Giving it the right passage, asking it to cite sources, and allowing it to say I don’t know all help.",
+   "dur": 5.34
+  },
+  {
+   "text": "They reduce made-up answers. None of them removes them completely, so check what matters.",
+   "dur": 5.169
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "Retrieve the relevant passages.",
+   "dur": 1.801
+  },
+  {
+   "text": "Build one prompt with the instructions, the passages and the chat so far.",
+   "dur": 4.186
+  },
+  {
+   "text": "Turn it into tokens and vectors, and run them through the transformer.",
+   "dur": 3.704
+  },
+  {
+   "text": "Get probabilities, pick one token, and repeat until done.",
+   "dur": 3.538
+  },
+  {
+   "text": "And remember: fluent is not the same as true.",
+   "dur": 2.616
+  },
+  {
+   "text": "Next: the same journey again, following the numbers at every step.",
+   "dur": 3.799
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "src": "/explainers/trees/voice.mp3?v=58491d8d4d",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "Some of the most useful models in industry are not neural networks at all. They are trees.",
+   "dur": 5.208
+  },
+  {
+   "text": "Here is how decision trees, random forests and boosting work, in about four minutes.",
+   "dur": 4.858
+  },
+  {
+   "text": "A decision tree learns the way you play twenty questions.",
+   "dur": 3.196
+  },
+  {
+   "text": "Say a bank wants to decide on loans. First question: is the income above forty thousand?",
+   "dur": 5.475
+  },
+  {
+   "text": "If not, decline.",
+   "dur": 1.084
+  },
+  {
+   "text": "If yes, ask another question: any late payments?",
+   "dur": 2.906
+  },
+  {
+   "text": "Late payments: decline. None: approve.",
+   "dur": 2.637
+  },
+  {
+   "text": "Each answer sends you down a branch until you reach a leaf, which holds the decision. And you can read exactly why it decided.",
+   "dur": 7.368
+  },
+  {
+   "text": "But how does a tree choose its questions? It learns them from data. Say we have ten past applicants: five repaid, and five did not.",
+   "dur": 7.845
+  },
+  {
+   "text": "Try splitting on age over thirty. Both groups are still a mix of good and bad. Not much help.",
+   "dur": 5.531
+  },
+  {
+   "text": "Now try income over forty thousand. One side is all bad, the other almost all good. Much purer.",
+   "dur": 6.405
+  },
+  {
+   "text": "The tree tries every possible question and keeps the one that makes the groups purest, measured with a score like Gini impurity or entropy. Then it repeats inside each group.",
+   "dur": 10.686
+  },
+  {
+   "text": "A shallow tree, three levels deep, gets eighty five percent on its training data, and eighty three on new data.",
+   "dur": 6.369
+  },
+  {
+   "text": "Let it grow twenty levels deep, and it scores a perfect hundred in training, but only sixty eight on new data.",
+   "dur": 6.274
+  },
+  {
+   "text": "With enough questions, a tree can give every single training example its own leaf. That is memorising, not learning.",
+   "dur": 6.968
+  },
+  {
+   "text": "So we limit how deep it grows, require a minimum number of examples in each leaf, or prune branches afterwards.",
+   "dur": 6.609
+  },
+  {
+   "text": "There is another problem. A single tree is unstable. Change a few rows of data, and you can get a completely different tree.",
+   "dur": 7.283
+  },
+  {
+   "text": "The fix is to grow many trees, not one. This is a random forest.",
+   "dur": 4.111
+  },
+  {
+   "text": "Each tree is trained on a random sample of the rows, and at each split it may only look at a random subset of the features. So every tree is a bit different.",
+   "dur": 9.431
+  },
+  {
+   "text": "To decide, every tree votes.",
+   "dur": 1.765
+  },
+  {
+   "text": "The majority wins. Here, four out of five say approve.",
+   "dur": 3.231
+  },
+  {
+   "text": "Each tree makes different mistakes, so the mistakes tend to cancel out. Many wobbly trees together make one steady, accurate model.",
+   "dur": 7.738
+  },
+  {
+   "text": "Boosting builds trees in a different way: one after another.",
+   "dur": 3.356
+  },
+  {
+   "text": "The first small tree makes a rough guess.",
+   "dur": 1.908
+  },
+  {
+   "text": "The second is trained only on the errors the first one made.",
+   "dur": 3.249
+  },
+  {
+   "text": "The third fixes what is still left, and so on, for hundreds of small trees.",
+   "dur": 4.335
+  },
+  {
+   "text": "The final prediction adds them all up.",
+   "dur": 2.074
+  },
+  {
+   "text": "So a forest grows trees side by side and lets them vote. Boosting grows them in a line, each one correcting the last.",
+   "dur": 7.175
+  },
+  {
+   "text": "Libraries like XGBoost, LightGBM and CatBoost do this, and they win a large share of competitions on tabular data.",
+   "dur": 8.351
+  },
+  {
+   "text": "So when should you use trees? They shine on tabular data: rows and columns, like prices, transactions or customer records.",
+   "dur": 7.783
+  },
+  {
+   "text": "They train fast, need little preparation, and do not care if one column is in dollars and another in years.",
+   "dur": 6.543
+  },
+  {
+   "text": "Neural networks win on raw, rich data like images, sound and text.",
+   "dur": 4.287
+  },
+  {
+   "text": "On tables, gradient boosted trees are still a very tough baseline to beat, so many teams try them first.",
+   "dur": 6.525
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "A decision tree asks yes or no questions until it reaches a leaf.",
+   "dur": 4.018
+  },
+  {
+   "text": "At each step it picks the question that makes the groups purest.",
+   "dur": 3.218
+  },
+  {
+   "text": "Deep trees memorise, so limit their depth or prune them.",
+   "dur": 3.045
+  },
+  {
+   "text": "A random forest trains many different trees and lets them vote.",
+   "dur": 3.593
+  },
+  {
+   "text": "Boosting adds trees one at a time, each fixing the errors of the last.",
+   "dur": 3.991
+  },
+  {
+   "text": "And on tabular data, boosted trees are hard to beat.",
+   "dur": 2.956
+  },
+  {
+   "text": "Next: finding patterns in data that has no labels.",
+   "dur": 3.306
+  }
+ ]
+}

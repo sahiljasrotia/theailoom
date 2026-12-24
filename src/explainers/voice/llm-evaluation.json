@@ -1,0 +1,163 @@
+{
+ "src": "/explainers/llm-evaluation/voice.mp3?v=d6c55c1d3c",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "You change one line of a prompt. Did your app get better, or quietly worse?",
+   "dur": 4.244
+  },
+  {
+   "text": "Without evals, you are guessing. Here is how to test LLM apps properly, in about four minutes.",
+   "dur": 5.873
+  },
+  {
+   "text": "Most teams start by trying a few questions and deciding it looks fine. That is often called vibe checking.",
+   "dur": 6.483
+  },
+  {
+   "text": "But the same prompt can give different answers each time.",
+   "dur": 2.993
+  },
+  {
+   "text": "There are many good answers, so there is no single correct string to compare against.",
+   "dur": 4.292
+  },
+  {
+   "text": "And fixing one case often quietly breaks another.",
+   "dur": 2.783
+  },
+  {
+   "text": "So you need a repeatable test that you can run after every change.",
+   "dur": 3.692
+  },
+  {
+   "text": "Start with an eval set: a list of inputs, each with what a good answer must do.",
+   "dur": 4.661
+  },
+  {
+   "text": "For this returns question, a good answer says no and quotes the thirty day policy.",
+   "dur": 5.001
+  },
+  {
+   "text": "It links to the returns page.",
+   "dur": 1.573
+  },
+  {
+   "text": "And it stays polite and short.",
+   "dur": 1.552
+  },
+  {
+   "text": "Fill the set with real user questions,",
+   "dur": 2.153
+  },
+  {
+   "text": "tricky edge cases,",
+   "dur": 1.209
+  },
+  {
+   "text": "and every bug you have ever had.",
+   "dur": 1.63
+  },
+  {
+   "text": "Fifty to two hundred examples is a good start. Add to it every time something breaks.",
+   "dur": 5.026
+  },
+  {
+   "text": "Then decide how to score each answer. Cheapest first: plain code checks. Is it valid JSON? Does it include a link? Is it short enough? Fast, free and exact.",
+   "dur": 10.274
+  },
+  {
+   "text": "Second, compare against a reference answer you know is good.",
+   "dur": 3.139
+  },
+  {
+   "text": "Third, LLM as judge: another model reads the answer and scores it against a written rubric. It handles fuzzy things, like tone and accuracy.",
+   "dur": 9.407
+  },
+  {
+   "text": "And fourth, human review. Slow and expensive, but it is the ground truth everything else is measured against.",
+   "dur": 6.543
+  },
+  {
+   "text": "Use the cheapest check that can catch the problem.",
+   "dur": 2.601
+  },
+  {
+   "text": "Model judges have biases. They tend to prefer longer answers.",
+   "dur": 3.799
+  },
+  {
+   "text": "They prefer whichever answer they read first.",
+   "dur": 2.367
+  },
+  {
+   "text": "And they prefer answers written in their own style.",
+   "dur": 2.505
+  },
+  {
+   "text": "So give the judge a clear rubric, compare pairs of answers in both orders, and check a sample of its scores against human ones before you trust it.",
+   "dur": 8.36
+  },
+  {
+   "text": "Apps that search documents before answering need two kinds of test. First, retrieval: did the right documents come back in the top few results?",
+   "dur": 8.558
+  },
+  {
+   "text": "Second, generation. Is the answer faithful, with every claim backed by those documents? And is it relevant to the question?",
+   "dur": 7.591
+  },
+  {
+   "text": "Score the two halves separately. Then, when quality drops, you know whether to fix the search or the prompt.",
+   "dur": 5.886
+  },
+  {
+   "text": "Make evals a habit. Run the whole set on every prompt change and every new model, like unit tests for code.",
+   "dur": 6.6
+  },
+  {
+   "text": "In production, collect signals too: thumbs up or down, user edits, and a sample of conversations reviewed by people.",
+   "dur": 7.185
+  },
+  {
+   "text": "Be wary of public benchmarks. They measure general skills, not your task, and their questions may have leaked into the model’s training data.",
+   "dur": 7.994
+  },
+  {
+   "text": "Your own evals, on your own data, are the benchmark that matters.",
+   "dur": 3.551
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "Trying a few questions is not testing.",
+   "dur": 2.218
+  },
+  {
+   "text": "Build an eval set from real questions, edge cases and past bugs.",
+   "dur": 4.095
+  },
+  {
+   "text": "Use code checks first, then reference answers, model judges and people.",
+   "dur": 4.109
+  },
+  {
+   "text": "Model judges are biased, so use rubrics and check them against humans.",
+   "dur": 4.006
+  },
+  {
+   "text": "For RAG apps, score retrieval and generation separately.",
+   "dur": 3.194
+  },
+  {
+   "text": "And run your evals on every single change.",
+   "dur": 2.375
+  },
+  {
+   "text": "Next: how to write prompts that get the answer you want.",
+   "dur": 2.804
+  }
+ ]
+}

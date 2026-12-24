@@ -1,0 +1,147 @@
+{
+ "src": "/explainers/prompt-engineering/voice.mp3?v=1b6bf95439",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "The same model can give a useless answer or a great one. Often the only difference is the prompt.",
+   "dur": 5.588
+  },
+  {
+   "text": "Here is how to write prompts that work, in about four minutes.",
+   "dur": 3.144
+  },
+  {
+   "text": "Start with a vague request: write about our product.",
+   "dur": 2.798
+  },
+  {
+   "text": "You get five hundred generic words, in the wrong tone, aimed at nobody. The model had to guess everything.",
+   "dur": 6.288
+  },
+  {
+   "text": "Now say what you actually want: the topic, who it is for, how long, the tone, and how it should end.",
+   "dur": 5.538
+  },
+  {
+   "text": "A good rule: imagine handing the task to a brilliant new colleague who knows nothing about your project. Write down what they would need.",
+   "dur": 7.927
+  },
+  {
+   "text": "Most good prompts have the same parts. A role sets the voice and expertise.",
+   "dur": 4.414
+  },
+  {
+   "text": "The task says exactly what to do.",
+   "dur": 1.877
+  },
+  {
+   "text": "Context gives the facts the model cannot know, like your policy or the document to use.",
+   "dur": 5.367
+  },
+  {
+   "text": "Rules set limits: what never to do, and how long.",
+   "dur": 2.965
+  },
+  {
+   "text": "And the format says what the answer should look like.",
+   "dur": 2.42
+  },
+  {
+   "text": "Put long documents first and the question last, and wrap each part in clear markers, like tags, so nothing gets mixed up.",
+   "dur": 7.562
+  },
+  {
+   "text": "Often the fastest way to explain what you want is to show it. These three examples are called few-shot prompting.",
+   "dur": 6.297
+  },
+  {
+   "text": "Then give the new case.",
+   "dur": 1.299
+  },
+  {
+   "text": "The model copies the pattern exactly: the same labels, the same layout.",
+   "dur": 4.293
+  },
+  {
+   "text": "Two to five varied examples usually beat a paragraph of instructions. Make them different from each other, so the model does not copy one too closely.",
+   "dur": 8.987
+  },
+  {
+   "text": "For a tricky question, an instant answer is often wrong. The bat and ball puzzle fools people and models alike.",
+   "dur": 6.934
+  },
+  {
+   "text": "Ask the model to work it out step by step before answering, and it gets it right.",
+   "dur": 4.384
+  },
+  {
+   "text": "Every token the model writes is extra computation it can use. Reasoning models now do this thinking automatically, so for them, just state the problem clearly.",
+   "dur": 9.687
+  },
+  {
+   "text": "When a program reads the answer, ask for a fixed format, like JSON with named fields.",
+   "dur": 5.319
+  },
+  {
+   "text": "The model fills the fields in, and your code can use them directly.",
+   "dur": 3.549
+  },
+  {
+   "text": "Most model APIs can also enforce a schema, called structured output, so the result always parses. Use that rather than just asking nicely.",
+   "dur": 9.353
+  },
+  {
+   "text": "For anything that matters, treat a prompt like code. Write a set of test inputs, normal ones and tricky ones.",
+   "dur": 6.133
+  },
+  {
+   "text": "Run the prompt on all of them and score the answers.",
+   "dur": 2.607
+  },
+  {
+   "text": "Read the failures, change the prompt, and run the tests again.",
+   "dur": 3.213
+  },
+  {
+   "text": "Now it passes twenty-eight out of thirty.",
+   "dur": 2.028
+  },
+  {
+   "text": "A small change in wording can fix one case and quietly break another. Only a test set tells you which.",
+   "dur": 6.22
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "Be specific about who it is for, what you want, how long and what tone.",
+   "dur": 3.968
+  },
+  {
+   "text": "Give a role, the task, context, rules and a format.",
+   "dur": 3.092
+  },
+  {
+   "text": "Show a few varied examples.",
+   "dur": 1.516
+  },
+  {
+   "text": "Let the model think step by step on hard problems.",
+   "dur": 2.786
+  },
+  {
+   "text": "Enforce structured output when a program reads the answer.",
+   "dur": 3.392
+  },
+  {
+   "text": "And test your prompts on real cases, then improve them.",
+   "dur": 3.071
+  },
+  {
+   "text": "Next: how a vector database stores and searches meaning.",
+   "dur": 3.193
+  }
+ ]
+}

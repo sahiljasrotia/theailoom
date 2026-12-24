@@ -1,0 +1,215 @@
+{
+ "src": "/explainers/words-to-numbers/voice.mp3?v=54dcb1416c",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "You type a question to an AI. But a computer cannot read words, only numbers. So how does your question become numbers, and how do numbers become an answer?",
+   "dur": 9.412
+  },
+  {
+   "text": "We will follow one question all the way, asking how, and why, at every step. About five minutes.",
+   "dur": 6.019
+  },
+  {
+   "text": "Why numbers? Because a computer chip can only do arithmetic: add, multiply and compare numbers.",
+   "dur": 6.209
+  },
+  {
+   "text": "So our question, is the sky blue, has to become numbers first. But which numbers?",
+   "dur": 4.786
+  },
+  {
+   "text": "One number per letter? Then every sentence becomes a very long list, and single letters mean very little.",
+   "dur": 6.054
+  },
+  {
+   "text": "One number per word? There are millions of words, names and typos, and every new word would break it.",
+   "dur": 5.668
+  },
+  {
+   "text": "The answer is in between: word pieces, called tokens.",
+   "dur": 3.324
+  },
+  {
+   "text": "The list of pieces stays fixed, around a hundred thousand, and any text can still be written with them.",
+   "dur": 5.467
+  },
+  {
+   "text": "Step one. The tokenizer splits the text into pieces: is, the, sky, blue, and the question mark. Notice that each space belongs to the piece after it.",
+   "dur": 9.976
+  },
+  {
+   "text": "Each piece is swapped for its ID number. These IDs are made up, but real ones look just like this.",
+   "dur": 5.962
+  },
+  {
+   "text": "How? The tokenizer applies the merge rules it learned from lots of text, then finds each piece in its list. The ID is simply the row number.",
+   "dur": 8.932
+  },
+  {
+   "text": "Why? A fixed list turns any text, in any language, into a short list of whole numbers.",
+   "dur": 5.016
+  },
+  {
+   "text": "Step two. An ID on its own means nothing. The ID for sky is not similar to the number right after it.",
+   "dur": 6.481
+  },
+  {
+   "text": "So each ID picks one row from a big table, called the embedding table. Each row is a list of numbers: a vector. A real model might have a hundred thousand rows, of about four thousand numbers each.",
+   "dur": 12.571
+  },
+  {
+   "text": "Here are tiny, made-up vectors with just four numbers each.",
+   "dur": 3.281
+  },
+  {
+   "text": "Sky and blue point in almost the same direction: similarity zero point nine eight.",
+   "dur": 5.092
+  },
+  {
+   "text": "Sky and banana do not: zero point two six.",
+   "dur": 3.059
+  },
+  {
+   "text": "Why vectors? Related words end up close together, so the model can calculate with meaning. The numbers in the table are learned during training.",
+   "dur": 8.546
+  },
+  {
+   "text": "Step three. Dog bites man, and man bites dog,",
+   "dur": 3.09
+  },
+  {
+   "text": "have the same tokens and the same vectors, but opposite meanings. On their own, the vectors do not record order.",
+   "dur": 6.825
+  },
+  {
+   "text": "So each vector also gets information about where it sits: first token, second token, third token.",
+   "dur": 6.581
+  },
+  {
+   "text": "How? Many modern models rotate each vector by an angle that depends on its position. This is called RoPE. Why? So that word order can change the meaning.",
+   "dur": 9.749
+  },
+  {
+   "text": "Step four: attention. Now the words look at each other.",
+   "dur": 3.173
+  },
+  {
+   "text": "Each vector makes three new vectors. A query: what am I looking for? A key: what do I contain? And a value: what will I share?",
+   "dur": 7.631
+  },
+  {
+   "text": "How? The query of one word is multiplied with the key of every word, a dot product. A big result means a strong match. Softmax then turns these scores into weights that add up to one hundred percent.",
+   "dur": 12.639
+  },
+  {
+   "text": "Here, the question mark pays most attention to sky and blue. Then it takes a weighted mix of their values. These weights are illustrative.",
+   "dur": 8.027
+  },
+  {
+   "text": "Why? Blue can be a colour or a mood. Context decides, and attention is how context flows between words.",
+   "dur": 6.837
+  },
+  {
+   "text": "Step five. Attention is one part of a layer, and big models stack dozens of layers, sometimes around a hundred.",
+   "dur": 6.911
+  },
+  {
+   "text": "How? In each layer, attention mixes in context. Then a feed-forward network, a block of multiplications, applies what the model learned in training. The result is added to the vector, refining it a little.",
+   "dur": 13.069
+  },
+  {
+   "text": "Why so many? Roughly, early layers handle spelling and grammar, and later layers handle meaning and facts, like why the sky looks blue.",
+   "dur": 8.071
+  },
+  {
+   "text": "At the end, the vector of the last token holds everything needed to guess what comes next.",
+   "dur": 5.013
+  },
+  {
+   "text": "Step six. The final vector of the last token is compared with every token in the vocabulary.",
+   "dur": 5.986
+  },
+  {
+   "text": "The result is one score per token, about a hundred thousand scores. Yes gets four. No gets one and a half.",
+   "dur": 6.865
+  },
+  {
+   "text": "How? A dot product again, of the final vector with each token’s vector. These raw scores are called logits.",
+   "dur": 6.935
+  },
+  {
+   "text": "Why? A high score means this token fits well as the next one. It is the same idea as similarity, used to predict.",
+   "dur": 7.368
+  },
+  {
+   "text": "Step seven. Softmax turns the scores into chances: raise e to the power of each score, then divide by the total.",
+   "dur": 7.45
+  },
+  {
+   "text": "A score of four becomes eighty-six percent for yes. No gets seven, the gets four, and it gets three.",
+   "dur": 6.219
+  },
+  {
+   "text": "Why chances? They add up to one hundred percent, so the model can choose, and in training it can be told exactly how wrong it was.",
+   "dur": 7.447
+  },
+  {
+   "text": "Then one token is picked. At temperature zero, always the top one.",
+   "dur": 4.137
+  },
+  {
+   "text": "At higher temperatures, sometimes another, which makes answers more varied.",
+   "dur": 4.009
+  },
+  {
+   "text": "Step eight. The chosen ID is looked up in the same token list and turned back into text: yes. It appears on your screen straight away.",
+   "dur": 8.328
+  },
+  {
+   "text": "Then the new token is added to the end, and every step runs again for the next one: comma, on, a, clear, day.",
+   "dur": 6.724
+  },
+  {
+   "text": "How is that fast enough? A KV cache keeps the keys and values of earlier tokens, so only the new token is processed.",
+   "dur": 7.708
+  },
+  {
+   "text": "It stops when the model picks a special end token. Why one at a time? Because each word depends on the words before it.",
+   "dur": 6.981
+  },
+  {
+   "text": "And if the assistant searches the web first, the pages it reads go through these very same steps.",
+   "dur": 5.411
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "Text becomes tokens and their IDs, from a fixed list.",
+   "dur": 3.218
+  },
+  {
+   "text": "IDs become vectors, so meaning becomes numbers.",
+   "dur": 2.99
+  },
+  {
+   "text": "Position is added, then attention and many layers refine them.",
+   "dur": 3.545
+  },
+  {
+   "text": "The final vector becomes a score for every token, then chances.",
+   "dur": 3.812
+  },
+  {
+   "text": "One token is picked, turned back into text, and it all repeats.",
+   "dur": 3.717
+  },
+  {
+   "text": "Next: what happens when you ask an LLM to search the web.",
+   "dur": 3.544
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+1
+00:00:00,450 --> 00:00:04,356
+Everyone uses AI. Almost no one knows how it actually works.
+
+2
+00:00:04,456 --> 00:00:08,249
+The AI Loom teaches you, from zero to advanced. For free.
+
+3
+00:00:08,349 --> 00:00:12,398
+36 hands-on lessons, with playgrounds you can actually play with.
+
+4
+00:00:12,498 --> 00:00:19,140
+35 narrated, animated videos. From how text becomes numbers, to how a chatbot writes its answer.
+
+5
+00:00:19,240 --> 00:00:23,001
+Plus interview questions, a glossary, and a 14-week roadmap.
+
+6
+00:00:23,101 --> 00:00:26,134
+No sign-up. No ads. It even works offline.
+
+7
+00:00:26,234 --> 00:00:29,772
+Start learning today: theailoom.vercel.app

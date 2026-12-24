@@ -1,0 +1,175 @@
+{
+ "src": "/explainers/llm-data/voice.mp3?v=fff9c1cf7b",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "Training a large language model takes months and costs millions. But much of what decides how good it will be happens before training starts.",
+   "dur": 8.3
+  },
+  {
+   "text": "Here is that work, step by step. About four minutes.",
+   "dur": 2.965
+  },
+  {
+   "text": "First, the team decides how much computing power it can spend: so many GPUs for so many days.",
+   "dur": 6.225
+  },
+  {
+   "text": "That budget is split between how big the model is, measured in parameters,",
+   "dur": 4.14
+  },
+  {
+   "text": "and how much text it reads, measured in tokens.",
+   "dur": 2.706
+  },
+  {
+   "text": "A 2022 study called Chinchilla found that, for a fixed budget, about twenty tokens per parameter gives the best model.",
+   "dur": 7.855
+  },
+  {
+   "text": "Today, teams go far beyond that. Llama 3, with eight billion parameters, read about fifteen trillion tokens.",
+   "dur": 7.092
+  },
+  {
+   "text": "Why? A smaller model trained for longer is cheaper to run when millions of people use it.",
+   "dur": 4.974
+  },
+  {
+   "text": "Next, collect text. Lots of it.",
+   "dur": 2.167
+  },
+  {
+   "text": "Web pages, code, books, scientific papers, Wikipedia and maths.",
+   "dur": 4.367
+  },
+  {
+   "text": "The biggest source is the web. Common Crawl, a free archive, has collected billions of pages since 2008.",
+   "dur": 7.106
+  },
+  {
+   "text": "Teams must respect licences, robots.txt files and opt-outs, and the rules differ by country.",
+   "dur": 6.913
+  },
+  {
+   "text": "And raw web text is mostly menus, adverts, spam and copies. So the next job is cleaning.",
+   "dur": 5.997
+  },
+  {
+   "text": "Cleaning happens in steps. Imagine starting with a hundred pages.",
+   "dur": 3.987
+  },
+  {
+   "text": "First, pull the readable text out of the web page code.",
+   "dur": 3
+  },
+  {
+   "text": "Then keep only the languages you want.",
+   "dur": 2.151
+  },
+  {
+   "text": "Then quality filters: drop pages that are too short, mostly symbols, or spam. Some teams use a small model that scores how useful each page is.",
+   "dur": 9.74
+  },
+  {
+   "text": "Then mask personal data, such as email addresses and phone numbers.",
+   "dur": 4
+  },
+  {
+   "text": "And drop harmful content. These numbers are illustrative, but most of the raw web is thrown away.",
+   "dur": 5.928
+  },
+  {
+   "text": "Next, remove duplicates. The web copies itself constantly.",
+   "dur": 3.835
+  },
+  {
+   "text": "Exact copies are easy: give every page a short fingerprint, called a hash, and drop repeats.",
+   "dur": 5.809
+  },
+  {
+   "text": "Near-copies need a trick called MinHash, which compares small overlapping pieces of text and flags pages that are almost the same.",
+   "dur": 8.117
+  },
+  {
+   "text": "Why bother? Duplicates waste compute, and text seen many times gets memorised word for word, including private details.",
+   "dur": 7.517
+  },
+  {
+   "text": "In web crawls, a large share of pages turn out to be near-copies.",
+   "dur": 3.99
+  },
+  {
+   "text": "Two more choices. First, the tokenizer is trained on a sample of the data. It learns its pieces, often a hundred thousand or more.",
+   "dur": 7.997
+  },
+  {
+   "text": "Llama 3 uses about a hundred and twenty-eight thousand.",
+   "dur": 3.259
+  },
+  {
+   "text": "Second, the mix: how much web text, code, books, papers and maths. These shares are made up, but code and maths are often boosted, because they seem to help reasoning.",
+   "dur": 10.24
+  },
+  {
+   "text": "And decontaminate: remove the questions of the tests that will be used later, or the scores will look better than they really are.",
+   "dur": 7.222
+  },
+  {
+   "text": "Finally, test before the big run. The team trains small pilot models first.",
+   "dur": 4.807
+  },
+  {
+   "text": "Pilot runs choose the learning rate, the batch size and the data mix.",
+   "dur": 3.739
+  },
+  {
+   "text": "And scaling laws, smooth curves fitted to the small runs, predict how well the big model will do.",
+   "dur": 5.664
+  },
+  {
+   "text": "Then the real run starts.",
+   "dur": 1.393
+  },
+  {
+   "text": "It can use thousands of GPUs for weeks or months, so the model is saved regularly, in checkpoints.",
+   "dur": 6.197
+  },
+  {
+   "text": "Engineers watch for sudden loss spikes and hardware failures, and restart from the last checkpoint when needed.",
+   "dur": 6.032
+  },
+  {
+   "text": "Only now does pretraining begin.",
+   "dur": 1.877
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "Split the budget between model size and training tokens.",
+   "dur": 3.16
+  },
+  {
+   "text": "Collect web pages, code, books and papers.",
+   "dur": 2.912
+  },
+  {
+   "text": "Clean, filter and mask personal data.",
+   "dur": 2.256
+  },
+  {
+   "text": "Remove duplicates, train the tokenizer and choose the mix.",
+   "dur": 3.388
+  },
+  {
+   "text": "Test with pilot runs, then start the big run.",
+   "dur": 2.694
+  },
+  {
+   "text": "Next: how large language models are trained.",
+   "dur": 2.674
+  }
+ ]
+}

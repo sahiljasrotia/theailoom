@@ -1,0 +1,163 @@
+{
+ "src": "/explainers/logistic/voice.mp3?v=4f8bf1901a",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "Will this customer cancel? Is this tumour harmful? Is this email spam? Many questions have a yes or no answer.",
+   "dur": 7.113
+  },
+  {
+   "text": "Logistic regression is the classic way to answer them. Here is how it works, in about four minutes.",
+   "dur": 5.716
+  },
+  {
+   "text": "Linear regression predicts a number, like a house price.",
+   "dur": 2.909
+  },
+  {
+   "text": "Classification predicts a category instead: will this customer cancel, yes or no?",
+   "dur": 5.09
+  },
+  {
+   "text": "Despite its name, logistic regression does classification. And it gives a probability, not just a label: seventy three percent likely to cancel.",
+   "dur": 9.04
+  },
+  {
+   "text": "Step one is the same as linear regression: multiply each input by a weight and add them up.",
+   "dur": 5.598
+  },
+  {
+   "text": "Each support call pushes the score up.",
+   "dur": 1.906
+  },
+  {
+   "text": "Each year as a loyal customer pulls it down.",
+   "dur": 2.517
+  },
+  {
+   "text": "A recent price rise pushes it up again.",
+   "dur": 2.171
+  },
+  {
+   "text": "Ana made three calls, has been a customer for one year, and just had a price rise. Her score is two point seven.",
+   "dur": 6.781
+  },
+  {
+   "text": "But a score can be any number, like minus ten or plus fifty. It is not a probability yet.",
+   "dur": 5.6
+  },
+  {
+   "text": "Step two squashes the score into a probability.",
+   "dur": 2.784
+  },
+  {
+   "text": "The sigmoid function takes any number and maps it to somewhere between zero and one.",
+   "dur": 4.55
+  },
+  {
+   "text": "A very negative score becomes almost zero.",
+   "dur": 2.568
+  },
+  {
+   "text": "A score of zero becomes exactly a half.",
+   "dur": 2.515
+  },
+  {
+   "text": "Ana’s score of two point seven becomes zero point nine four: a ninety four percent chance she cancels.",
+   "dur": 6.388
+  },
+  {
+   "text": "It is an S shaped curve: however big the score gets, it flattens out before it reaches zero or one.",
+   "dur": 5.989
+  },
+  {
+   "text": "Step three turns the probability into a decision. Usually, above one half means yes.",
+   "dur": 5.502
+  },
+  {
+   "text": "A probability of one half is a score of exactly zero. That set of points is the decision boundary, and for logistic regression it is a straight line, or a flat plane in more dimensions.",
+   "dur": 11.644
+  },
+  {
+   "text": "That is its limit. If the two classes cannot be split by a straight line, you need extra features, or a more flexible model.",
+   "dur": 7.506
+  },
+  {
+   "text": "And you can move the threshold to trade precision for recall, as we saw with evaluation.",
+   "dur": 4.966
+  },
+  {
+   "text": "How does it learn the weights? With a loss called log loss, or cross entropy. Say a customer really did cancel.",
+   "dur": 6.372
+  },
+  {
+   "text": "If the model said zero point nine, the loss is small.",
+   "dur": 3.006
+  },
+  {
+   "text": "At one half, it is bigger.",
+   "dur": 1.402
+  },
+  {
+   "text": "If it said zero point one, confident and wrong, the loss is large. Confident mistakes are punished hardest.",
+   "dur": 6.818
+  },
+  {
+   "text": "Gradient descent then nudges the weights, step by step, to lower the average loss across all the customers.",
+   "dur": 6.529
+  },
+  {
+   "text": "A bonus: the learned weights are readable. A positive weight makes cancelling more likely. A negative one makes it less likely.",
+   "dur": 7.588
+  },
+  {
+   "text": "For more than two classes, like cat, dog or rabbit, a version called softmax gives a probability for each, adding up to one.",
+   "dur": 7.797
+  },
+  {
+   "text": "And here is a secret. Logistic regression is exactly one neuron: a weighted sum, then a squashing function.",
+   "dur": 6.957
+  },
+  {
+   "text": "Stack lots of them in layers, and you have a neural network.",
+   "dur": 3.122
+  },
+  {
+   "text": "It is still widely used on its own, because it is fast, simple, and easy to explain.",
+   "dur": 5.128
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "Classification predicts a category, and logistic regression gives its probability.",
+   "dur": 4.819
+  },
+  {
+   "text": "It starts with a weighted score, just like linear regression.",
+   "dur": 3.157
+  },
+  {
+   "text": "The sigmoid squashes any score into a number between zero and one.",
+   "dur": 3.746
+  },
+  {
+   "text": "A threshold turns that into a decision, and the boundary is a straight line.",
+   "dur": 4.168
+  },
+  {
+   "text": "Log loss trains it by punishing confident mistakes.",
+   "dur": 2.998
+  },
+  {
+   "text": "And it is really one neuron. Stack them up, and you get a neural network.",
+   "dur": 4.033
+  },
+  {
+   "text": "Next: decision trees, a very different way to learn.",
+   "dur": 3.181
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "src": "/explainers/mlops/voice.mp3?v=19180bd005",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "A model that works in a notebook is maybe a tenth of the job.",
+   "dur": 3.443
+  },
+  {
+   "text": "MLOps is the rest: getting models into production and keeping them working. Here it is, in about four minutes.",
+   "dur": 6.591
+  },
+  {
+   "text": "Here is the model code: the part you wrote in a notebook.",
+   "dur": 3.041
+  },
+  {
+   "text": "In production, it is surrounded by much more: pipelines that fetch and clean data, checks on that data, a service that answers requests, monitoring, retraining, access control and logging.",
+   "dur": 11.493
+  },
+  {
+   "text": "A famous Google paper made this point: most real machine learning work is everything around the model.",
+   "dur": 5.795
+  },
+  {
+   "text": "In normal software you version the code. In machine learning you must version the code, the data, the settings, and the trained model.",
+   "dur": 7.559
+  },
+  {
+   "text": "Because one day someone will ask: which data and which settings made the model that is live right now? You need an answer.",
+   "dur": 6.597
+  },
+  {
+   "text": "Experiment tracking logs every training run: its data, settings, scores and model file. Tools like MLflow and Weights and Biases do this.",
+   "dur": 9.692
+  },
+  {
+   "text": "The heart of MLOps is a pipeline. New data arrives.",
+   "dur": 3.548
+  },
+  {
+   "text": "It is validated: right columns, sensible values, nothing missing.",
+   "dur": 4.072
+  },
+  {
+   "text": "The model is trained.",
+   "dur": 1.178
+  },
+  {
+   "text": "Then evaluated against the model that is live right now.",
+   "dur": 3.28
+  },
+  {
+   "text": "If it is better, it is registered with its version, and deployed.",
+   "dur": 3.497
+  },
+  {
+   "text": "That evaluation step is a gate: only a better model gets through.",
+   "dur": 3.809
+  },
+  {
+   "text": "Because it is all automated, retraining becomes a button press, or a schedule, instead of a week of manual work.",
+   "dur": 6.585
+  },
+  {
+   "text": "Bad data is caught early, and worse models never reach users.",
+   "dur": 3.54
+  },
+  {
+   "text": "Models are served in two main ways. Batch: score everything once a night, like tomorrow’s product recommendations.",
+   "dur": 6.976
+  },
+  {
+   "text": "Or online: an API that answers each request in milliseconds, like a fraud check at checkout.",
+   "dur": 6.007
+  },
+  {
+   "text": "New models are rolled out carefully. In shadow mode, the new model sees real traffic, but its answers are only logged and compared, never used.",
+   "dur": 8.973
+  },
+  {
+   "text": "A canary release sends a small slice of users, say five percent, to the new model, and widens it if all looks well.",
+   "dur": 6.93
+  },
+  {
+   "text": "And if anything goes wrong, you roll back to the last good model in one step.",
+   "dur": 4.07
+  },
+  {
+   "text": "Unlike normal code, models get worse over time, even if nobody touches them. Data drift: the inputs change. A new phone model, a new country, a new kind of customer.",
+   "dur": 10.769
+  },
+  {
+   "text": "Concept drift: the meaning changes. In 2020, shopping habits flipped almost overnight, and many demand forecasts broke.",
+   "dur": 8.431
+  },
+  {
+   "text": "So you monitor the inputs, the outputs, and real accuracy when the true answers arrive. Alert when they shift, and retrain.",
+   "dur": 7.325
+  },
+  {
+   "text": "LLM apps need the same discipline, sometimes called LLMOps. Version your prompts like code.",
+   "dur": 6.696
+  },
+  {
+   "text": "Run your eval set before every release.",
+   "dur": 2.184
+  },
+  {
+   "text": "Trace each request: the prompt, the documents retrieved, the tool calls, and the final answer, so you can debug what went wrong.",
+   "dur": 7.558
+  },
+  {
+   "text": "And track the cost and speed of every request, because both can creep up quietly.",
+   "dur": 4.678
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "The model is only a small part of a production system.",
+   "dur": 3.029
+  },
+  {
+   "text": "Version the code, the data, the settings and the models.",
+   "dur": 3.04
+  },
+  {
+   "text": "Automate the pipeline: validate, train, evaluate, then deploy.",
+   "dur": 3.999
+  },
+  {
+   "text": "Roll out with shadow and canary releases, and keep rollback ready.",
+   "dur": 3.64
+  },
+  {
+   "text": "Models drift, so monitor them, alert on change, and retrain.",
+   "dur": 3.714
+  },
+  {
+   "text": "And for LLM apps: version prompts, run evals, and trace every request.",
+   "dur": 4.915
+  },
+  {
+   "text": "Next: how we keep AI safe.",
+   "dur": 1.727
+  }
+ ]
+}

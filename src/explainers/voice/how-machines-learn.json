@@ -1,0 +1,155 @@
+{
+ "src": "/explainers/how-machines-learn/voice.mp3?v=4f84149bcb",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "How does a program learn something nobody told it? In about five minutes, with real numbers.",
+   "dur": 4.963
+  },
+  {
+   "text": "The whole trick is one loop: guess, measure how wrong you are, adjust a little, and repeat.",
+   "dur": 4.963
+  },
+  {
+   "text": "Every machine learning system has three parts. A **model**: a formula with adjustable numbers, called weights.",
+   "dur": 6.594
+  },
+  {
+   "text": "A **loss**: a single number that says how wrong the model is right now. Lower is better.",
+   "dur": 4.672
+  },
+  {
+   "text": "And an **optimiser**: the rule for changing the weights so the loss goes down.",
+   "dur": 4.222
+  },
+  {
+   "text": "Training means running that loop thousands of times. Using the trained model on new inputs is called inference.",
+   "dur": 6.638
+  },
+  {
+   "text": "Let’s make the smallest possible model: prediction equals w times x. One weight, w.",
+   "dur": 5.881
+  },
+  {
+   "text": "It starts knowing nothing, so w is zero.",
+   "dur": 2.545
+  },
+  {
+   "text": "We give it two examples. When x is one, the answer is two. When x is two, the answer is four.",
+   "dur": 5.58
+  },
+  {
+   "text": "You can see the hidden rule: double it. The model can’t.",
+   "dur": 2.863
+  },
+  {
+   "text": "Nobody will type that rule in. Let’s watch it appear.",
+   "dur": 3.062
+  },
+  {
+   "text": "Round one. With w at zero, both predictions are zero. The errors are minus two and minus four.",
+   "dur": 6.365
+  },
+  {
+   "text": "The optimiser asks: which way should w move to shrink those errors, and how strongly? That slope is the **gradient**. With a step size of zero point one, w jumps to one.",
+   "dur": 11.338
+  },
+  {
+   "text": "Round two. Predictions are one and two. Still too low, but the errors have halved. w moves to one and a half.",
+   "dur": 6.636
+  },
+  {
+   "text": "Round three: predictions one and a half and three. w moves to one point seven five.",
+   "dur": 5.216
+  },
+  {
+   "text": "Each step is smaller, because the errors are smaller. w keeps closing in on two.",
+   "dur": 4.98
+  },
+  {
+   "text": "The rule “double it” was never written down. It emerged from reducing the error. A large language model is trained by this same loop, with billions of weights.",
+   "dur": 9.528
+  },
+  {
+   "text": "That step size is called the **learning rate**. Too small, and training is safe but painfully slow.",
+   "dur": 5.406
+  },
+  {
+   "text": "Just right, and the loss settles quickly at its lowest point.",
+   "dur": 3.131
+  },
+  {
+   "text": "Too big, and each step overshoots the answer. The weights swing further and further, and the loss explodes.",
+   "dur": 5.965
+  },
+  {
+   "text": "It is the first setting people tune. You can break it yourself in the playground.",
+   "dur": 4.149
+  },
+  {
+   "text": "There are three main ways to learn. **Supervised**: every input comes with the right answer, like house details and the sale price.",
+   "dur": 7.929
+  },
+  {
+   "text": "**Unsupervised**: only inputs. The model finds structure on its own, like groups of similar customers.",
+   "dur": 6.435
+  },
+  {
+   "text": "**Reinforcement**: the model acts, and gets rewards. That is how game-playing agents learn.",
+   "dur": 5.569
+  },
+  {
+   "text": "Language models use a fourth trick: **self-supervised** learning. The next word in any text is the right answer, so nobody has to label anything.",
+   "dur": 8.817
+  },
+  {
+   "text": "One danger matters more than any other. A model can score a hundred percent on its training data.",
+   "dur": 5.398
+  },
+  {
+   "text": "And still fail on anything new.",
+   "dur": 1.613
+  },
+  {
+   "text": "It has memorised the examples, like a parrot, instead of learning the pattern. This is called **overfitting**.",
+   "dur": 6.022
+  },
+  {
+   "text": "The fix is a habit: always hold some data back. Train on most of it, and judge the model only on data it has never seen.",
+   "dur": 7.864
+  },
+  {
+   "text": "Bigger models, more data and regularisation all help. But a held-out test set is how you know.",
+   "dur": 5.736
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "A model, a loss and an optimiser, run in a loop.",
+   "dur": 3
+  },
+  {
+   "text": "Gradient descent moves the weights downhill on the loss, one small step at a time.",
+   "dur": 4.668
+  },
+  {
+   "text": "The learning rate sets the step: too small is slow, too big explodes.",
+   "dur": 4.039
+  },
+  {
+   "text": "Models learn from answers, from structure, from rewards, or from the next word.",
+   "dur": 4.469
+  },
+  {
+   "text": "And you only trust a model you have tested on data it never saw.",
+   "dur": 3.399
+  },
+  {
+   "text": "Next: logistic regression, turning scores into yes or no answers.",
+   "dur": 4.295
+  }
+ ]
+}

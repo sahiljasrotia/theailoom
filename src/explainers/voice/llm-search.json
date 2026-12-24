@@ -1,0 +1,179 @@
+{
+ "src": "/explainers/llm-search/voice.mp3?v=590366599a",
+ "voice": "af_heart",
+ "produced": "2026-12-22",
+ "lines": [
+  {
+   "text": "You ask an AI assistant about something recent, and a few seconds later it answers, with links to its sources.",
+   "dur": 6.459
+  },
+  {
+   "text": "What happened in those seconds? About four minutes.",
+   "dur": 2.512
+  },
+  {
+   "text": "You type: what changed in the newest Python release?",
+   "dur": 2.868
+  },
+  {
+   "text": "The app packs a request: its own instructions,",
+   "dur": 2.548
+  },
+  {
+   "text": "the conversation so far, with your new message,",
+   "dur": 2.616
+  },
+  {
+   "text": "and a list of tools the model may use, such as web search.",
+   "dur": 3.176
+  },
+  {
+   "text": "The request travels to a data centre. Your message is checked by safety filters, then queued for a GPU server running the model.",
+   "dur": 8.155
+  },
+  {
+   "text": "All of that takes a fraction of a second.",
+   "dur": 1.988
+  },
+  {
+   "text": "The model reads all of it, and makes its first decision: answer from memory, or search?",
+   "dur": 4.896
+  },
+  {
+   "text": "Seven times eight needs no search.",
+   "dur": 2.102
+  },
+  {
+   "text": "But words like newest, today or price suggest the answer may have changed since training.",
+   "dur": 4.991
+  },
+  {
+   "text": "So instead of writing an answer, it writes a tool call: a short, structured request, with a search query it chose itself.",
+   "dur": 7.035
+  },
+  {
+   "text": "It learned this format during fine-tuning, from many examples of when and how to search.",
+   "dur": 5.064
+  },
+  {
+   "text": "The model does not browse by itself. The app sees the tool call, and runs it.",
+   "dur": 4.518
+  },
+  {
+   "text": "It sends the query to a search engine, which looks it up in its index of the web,",
+   "dur": 4.325
+  },
+  {
+   "text": "and gets back a list of results: titles, links and short snippets.",
+   "dur": 3.863
+  },
+  {
+   "text": "Often it runs several searches with different wording, then downloads the most promising pages.",
+   "dur": 5.485
+  },
+  {
+   "text": "Menus, adverts and page code are stripped away, leaving plain text.",
+   "dur": 4.184
+  },
+  {
+   "text": "Those pages can hold thousands of words, far too many to use them all.",
+   "dur": 4.068
+  },
+  {
+   "text": "So they are split into chunks,",
+   "dur": 1.425
+  },
+  {
+   "text": "and each chunk is scored for how well it matches the question, often with embeddings or a small ranking model.",
+   "dur": 6.093
+  },
+  {
+   "text": "Old or off-topic chunks are dropped.",
+   "dur": 2.071
+  },
+  {
+   "text": "The best passages are added to the model’s context, numbered, so the answer can point to them.",
+   "dur": 5.285
+  },
+  {
+   "text": "Now the model writes the answer, token by token, as always.",
+   "dur": 3.739
+  },
+  {
+   "text": "The difference: the facts come from the passages in its context, and it marks where each one came from.",
+   "dur": 5.617
+  },
+  {
+   "text": "The app turns those numbers into links to the sources.",
+   "dur": 2.717
+  },
+  {
+   "text": "Same writing as any chatbot answer, but grounded in what it just read, not in frozen memory.",
+   "dur": 5.827
+  },
+  {
+   "text": "The words stream back to you as they are made. The search usually adds a few seconds.",
+   "dur": 4.619
+  },
+  {
+   "text": "Search makes answers fresher, but not perfect.",
+   "dur": 2.664
+  },
+  {
+   "text": "The top results may be poor, or out of date.",
+   "dur": 2.284
+  },
+  {
+   "text": "Facts from different sources can get mixed together.",
+   "dur": 2.7
+  },
+  {
+   "text": "A citation may not actually say what the sentence claims.",
+   "dur": 3.442
+  },
+  {
+   "text": "And a page may hide instructions aimed at the model.",
+   "dur": 2.743
+  },
+  {
+   "text": "So, for anything that matters, open the sources,",
+   "dur": 2.777
+  },
+  {
+   "text": "and check the dates.",
+   "dur": 1.063
+  },
+  {
+   "text": "Citations make checking easy. They do not make it unnecessary.",
+   "dur": 3.859
+  },
+  {
+   "text": "To recap.",
+   "dur": 0.746
+  },
+  {
+   "text": "The app sends its instructions, the chat and a list of tools.",
+   "dur": 3.39
+  },
+  {
+   "text": "The model decides whether to search, and writes the query.",
+   "dur": 2.995
+  },
+  {
+   "text": "The app runs the search and fetches the pages.",
+   "dur": 2.615
+  },
+  {
+   "text": "The best passages go into the model’s context.",
+   "dur": 2.629
+  },
+  {
+   "text": "It answers with citations, and you check the ones that matter.",
+   "dur": 3.351
+  },
+  {
+   "text": "Next: how models use tools and become agents.",
+   "dur": 2.731
+  }
+ ]
+}
