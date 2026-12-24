@@ -144,6 +144,23 @@ Other commands:
 
 If something in a lesson, video or answer is wrong or unclear, please [open an issue](https://github.com/sahiljasrotia/theailoom/issues/new). Include the page link and what you think it should say.
 
+## Licence
+
+This repository uses two licences.
+
+- **Code: [MIT](LICENSE).** You can reuse the code for anything, including commercial work, if you keep the copyright notice.
+- **Learning content: [CC BY-NC-SA 4.0](LICENSE-CONTENT).** You can share and adapt it if you credit The AI Loom and Sahil Jasrotia with a link to https://theailoom.vercel.app/, do not use it commercially, and share your version under the same licence.
+
+"Learning content" means:
+
+- the lessons, interview questions, quizzes, glossary, roadmap and history in `src/content/`
+- the video scripts in `src/explainers/scripts/` and their voice-over timings in `src/explainers/voice/`
+- the voice-over audio in `public/explainers/`
+- the images in `docs/` and `public/og-image.png`
+- the promo video, cover image, subtitles and post text in `promo/` (but `promo/make-promo.mjs` is code)
+
+Everything else is code. The voice-overs were made with the Kokoro-82M model, which is itself licensed under Apache 2.0.
+
 ## Author
 
 Made by [Sahil Jasrotia](https://sahiljasrotia.vercel.app/).
