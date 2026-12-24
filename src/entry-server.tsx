@@ -11,10 +11,10 @@ import { glossary } from './content/glossary';
 import { EXPLAINERS, explainerById } from './explainers/registry';
 import { timeline } from './explainers/engine';
 import { transcriptOf } from './explainers/transcript';
-import { HOME_TITLE, PAGES, SITE, SITE_NAME, pageMeta, type PageMeta } from './seo';
+import { AUTHOR, HOME_TITLE, PAGES, SITE, SITE_NAME, pageMeta, type PageMeta } from './seo';
 import { PrerenderData, type SsrData, type TranscriptSection } from './ssr';
 
-export { PAGES, SITE, SITE_NAME, stats, allTopics, EXPLAINERS };
+export { AUTHOR, PAGES, SITE, SITE_NAME, stats, allTopics, EXPLAINERS };
 
 export function render(url: string, data: SsrData): string {
   return renderToString(
@@ -62,12 +62,20 @@ const isoDuration = (sec: number) => {
   return `PT${Math.floor(s / 60)}M${s % 60}S`;
 };
 
+const person = {
+  '@type': 'Person',
+  '@id': `${SITE}/#author`,
+  name: AUTHOR.name,
+  url: AUTHOR.url,
+};
+
 const organization = {
   '@type': 'Organization',
   '@id': `${SITE}/#organization`,
   name: SITE_NAME,
   url: `${SITE}/`,
   logo: `${SITE}/pwa-512x512.png`,
+  founder: { '@id': `${SITE}/#author` },
 };
 
 /**
@@ -89,8 +97,10 @@ export function jsonLd(m: PageMeta, video?: VideoFacts): object[] {
         description: m.description,
         inLanguage: 'en',
         publisher: { '@id': `${SITE}/#organization` },
+        author: { '@id': `${SITE}/#author` },
       },
       { '@context': 'https://schema.org', ...organization },
+      { '@context': 'https://schema.org', ...person },
     ];
   }
   if (m.kind === 'lesson') {
@@ -111,6 +121,7 @@ export function jsonLd(m: PageMeta, video?: VideoFacts): object[] {
         isAccessibleForFree: true,
         isPartOf: { '@type': 'WebSite', '@id': `${SITE}/#website`, name: SITE_NAME, url: `${SITE}/` },
         provider: { '@id': `${SITE}/#organization` },
+        author: person,
       },
       {
         '@context': 'https://schema.org',
@@ -137,6 +148,7 @@ export function jsonLd(m: PageMeta, video?: VideoFacts): object[] {
         ...(video.uploadDate ? { uploadDate: video.uploadDate } : {}),
         inLanguage: 'en',
         isAccessibleForFree: true,
+        author: person,
         transcript: video.sections.map((s) => s.lines.join(' ')).join(' '),
         publisher: { '@id': `${SITE}/#organization` },
       },
@@ -152,6 +164,7 @@ export function jsonLd(m: PageMeta, video?: VideoFacts): object[] {
         description: m.description,
         url,
         inLanguage: 'en',
+        author: person,
         hasDefinedTerm: [...glossary]
           .sort((a, b) => a.term.localeCompare(b.term))
           .map((g) => ({

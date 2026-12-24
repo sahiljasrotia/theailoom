@@ -2,6 +2,8 @@
 
 > Learn AI from basics to advanced, free: 36 interactive lessons, 35 narrated animated videos, playgrounds, interview questions and a 14-week roadmap.
 
+Written and built by Sahil Jasrotia (https://sahiljasrotia.vercel.app/).
+
 A free, open learning site. Every page below is plain HTML: lessons include every step, interview questions with answers and a quiz; video pages include the full narration as a transcript. No sign-up; progress is kept only in the visitor’s browser.
 
 ## Lessons

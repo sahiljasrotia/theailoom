@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { AUTHOR } from '../seo';
 import { EXPLAINERS } from '../explainers/registry';
 import { stats } from '../content';
 
@@ -11,6 +12,14 @@ export default function About() {
         narrated animated videos, interview questions, a glossary, a history of AI and a 14-week roadmap. No account, no sign-up, no ads.
       </p>
 
+      <h2>Who made it</h2>
+      <p>
+        The AI Loom is written and built by{' '}
+        <a href={AUTHOR.url} target="_blank" rel="author noreferrer">
+          {AUTHOR.name}
+        </a>
+        , who also makes The Java Loom and SysDesign Atlas.
+      </p>
       <h2>Your privacy</h2>
       <ul>
         <li>There are no accounts, no cookies, no analytics and no tracking scripts.</li>

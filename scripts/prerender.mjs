@@ -15,7 +15,7 @@ import sharp from 'sharp';
 
 const DIST = 'dist';
 const ssr = await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href);
-const { PAGES, SITE, SITE_NAME, render, jsonLd, videoFacts } = ssr;
+const { PAGES, SITE, SITE_NAME, AUTHOR, render, jsonLd, videoFacts } = ssr;
 const template = fs.readFileSync(`${DIST}/shell.html`, 'utf8');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -155,6 +155,8 @@ const llms = [
   `# ${SITE_NAME}`,
   '',
   `> ${home.description}`,
+  '',
+  `Written and built by ${AUTHOR.name} (${AUTHOR.url}).`,
   '',
   'A free, open learning site. Every page below is plain HTML: lessons include every step, interview questions with answers and a quiz; video pages include the full narration as a transcript. No sign-up; progress is kept only in the visitor’s browser.',
   '',

@@ -9,6 +9,8 @@ import { EXPLAINERS, explainerById } from './explainers/registry';
  */
 export const SITE = 'https://theailoom.vercel.app';
 export const SITE_NAME = 'The AI Loom';
+/** the person who writes and builds the site */
+export const AUTHOR = { name: 'Sahil Jasrotia', url: 'https://sahiljasrotia.vercel.app/' };
 export const HOME_TITLE = 'The AI Loom: AI from basics to advanced, learned by doing';
 
 export type PageKind = 'home' | 'page' | 'lesson' | 'video';
