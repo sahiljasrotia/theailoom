@@ -33,6 +33,10 @@ export interface VideoFacts {
   seconds: number;
   /** date of the voice-over */
   uploadDate?: string;
+  /** the second line of the video's title card (its intro scene) */
+  tagline?: string;
+  /** absolute URL of the thumbnail written by the prerender step */
+  thumbnailUrl?: string;
   sections: TranscriptSection[];
 }
 
@@ -41,7 +45,9 @@ export async function videoFacts(id: string): Promise<VideoFacts> {
   const v = explainerById.get(id)!;
   const [spec, voice] = await Promise.all([v.load(), v.voice?.().catch(() => undefined)]);
   const tl = timeline(spec.default, voice?.default);
-  return { seconds: tl.duration, uploadDate: voice?.default.produced, sections: transcriptOf(spec.default) };
+  const intro = spec.default.scenes[0]?.actors.find((a) => a.id === 't')?.text ?? '';
+  const tagline = intro.split('\n')[1]?.replace(/\*\*/g, '').trim() || undefined;
+  return { seconds: tl.duration, uploadDate: voice?.default.produced, tagline, sections: transcriptOf(spec.default) };
 }
 
 const plain = (s: string) =>
@@ -126,6 +132,7 @@ export function jsonLd(m: PageMeta, video?: VideoFacts): object[] {
         description: v.blurb,
         url,
         embedUrl: url,
+        ...(video.thumbnailUrl ? { thumbnailUrl: video.thumbnailUrl } : {}),
         duration: isoDuration(video.seconds),
         ...(video.uploadDate ? { uploadDate: video.uploadDate } : {}),
         inLanguage: 'en',

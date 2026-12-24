@@ -110,5 +110,5 @@ Also added From Words to Numbers (6 min): one question followed as numbers, with
 - Every lesson step and interview answer is in the HTML. With JavaScript on, CSS (the `js` class set in index.html) shows one step at a time and hides closed answers. `.js-only` / `.nojs-only` mark controls for one case or the other. Video pages carry the narration as a transcript.
 - `vercel.json` has no catch-all rewrite: unknown URLs get `404.html` with a real 404 status.
 - Offline: the service worker fetches pages network-first, then uses the copy kept from an earlier visit, then `shell.html` (the empty app, precached), which renders the requested page in the browser.
-- A VideoObject's `uploadDate` is `produced` in its voice track (written by `npm run voice:video`). There is no per-video thumbnail, so Google may not show video rich results.
+- A VideoObject's `uploadDate` is `produced` in its voice track (written by `npm run voice:video`). Each video also gets a thumbnail (its title card, `dist/explainers/<id>/thumb.png`, drawn by the prerender step), used as `thumbnailUrl` and as the page's og:image.
 - Local check: `npm run build` then `npm run serve:dist` (http://localhost:4174 serves dist/ the way Vercel does, with a real 404).
